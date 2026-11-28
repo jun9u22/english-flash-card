@@ -107,7 +107,8 @@
   .cell.in.past{background:#fbfcfb}
   .cell.in.future{background:#f7f8f6}
   .cell.today{border-color:var(--green);background:#fff;box-shadow:0 0 0 2px rgba(47,125,91,.12)}
-  .cell.over{background:var(--red-soft)}
+  .cell.in.over{background:var(--red-soft)}
+  .cell.in.today.over{background:#fdf0ef}
   .cell.over .dn{color:#a4443c}
 
   .dn{font-size:10.5px;font-weight:700;color:var(--ink-3);line-height:1.1;font-variant-numeric:tabular-nums}
@@ -739,6 +740,10 @@
         var ai = document.createElement('input');
         ai.type = 'tel'; ai.inputMode = 'numeric'; ai.id = 'eamt';
         ai.value = comma(e.amount); ai.setAttribute('aria-label', '금액');
+        ai.addEventListener('input', function(){
+          var v = digits(ai.value);
+          ai.value = v ? comma(v) : '';
+        });
         var mi = document.createElement('input');
         mi.type = 'text'; mi.id = 'ememo'; mi.maxLength = 60;
         mi.value = e.memo || ''; mi.placeholder = '메모 (선택)'; mi.setAttribute('aria-label', '메모');
