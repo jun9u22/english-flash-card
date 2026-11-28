@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>375px 화면 확인</title>
+<style>
+  html,body{margin:0;padding:0;background:#dfe6e3}
+  #f{display:block;width:375px;border:0;background:#fff}
+</style>
+</head>
+<body>
+<iframe id="f" src="./index.html?embed=1"></iframe>
+<script>
+  var p = new URLSearchParams(location.search);
+  var h = parseInt(p.get('h') || '812', 10);
+  if (!isFinite(h)) h = 812;
+  document.getElementById('f').style.height = Math.min(h, 985) + 'px';
+</script>
+</body>
+</html>
