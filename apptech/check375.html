@@ -9,13 +9,14 @@
 </style>
 </head>
 <body>
-<iframe id="f" src="./index.html?embed=1" scrolling="no"></iframe>
+<iframe id="f" scrolling="no"></iframe>
 <script>
   var p = new URLSearchParams(location.search);
   var h = parseInt(p.get('h') || '812', 10);
   if (!isFinite(h)) h = 812;
   var f = document.getElementById('f');
   f.style.height = Math.min(h, 985) + 'px';
+  f.src = './index.html?embed=' + Date.now();
   // 아이폰처럼 스크롤바 없이 보이도록 (테스트용)
   f.addEventListener('load', function(){
     try {
