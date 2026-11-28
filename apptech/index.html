@@ -1,0 +1,1266 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>앱테크 기록장</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="앱테크 기록장">
+<meta name="theme-color" content="#f2f6f5">
+<meta name="description" content="앱테크로 모은 포인트·기프티콘·현금 환급을 어플별·월별로 기록하는 수익 기록장">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230f2c4a'/%3E%3Crect x='13' y='36' width='8' height='15' rx='2.5' fill='%2334c99c'/%3E%3Crect x='28' y='27' width='8' height='24' rx='2.5' fill='%2357dcb5'/%3E%3Crect x='43' y='17' width='8' height='34' rx='2.5' fill='%23ffffff'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f2f6f5;
+    --card:#ffffff;
+    --ink:#14243a;
+    --ink-2:#5c6d7e;
+    --ink-3:#93a2b0;
+    --line:#e5ecea;
+    --teal:#0f9d78;
+    --teal-d:#0a7c5d;
+    --teal-soft:#e3f6ee;
+    --navy:#0f2c4a;
+    --amber:#b47c22;
+    --amber-soft:#fdf2df;
+    --blue:#2f6fd0;
+    --blue-soft:#e8f1fd;
+    --violet:#6c56c4;
+    --violet-soft:#eeeafb;
+    --red:#c0453c;
+    --red-soft:#fcebea;
+    --r:16px;
+    --sh:0 1px 2px rgba(16,36,32,.04), 0 8px 24px rgba(16,36,32,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",system-ui,sans-serif;
+    font-size:15px;
+    line-height:1.45;
+    -webkit-text-size-adjust:100%;
+    padding-bottom:calc(82px + env(safe-area-inset-bottom));
+    overflow-x:hidden;
+  }
+  .app{max-width:480px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 12px 0}
+  h1,h2,h3,p,ul{margin:0}
+  ul{list-style:none;padding:0}
+  button{font-family:inherit;font-size:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+  input,textarea{font-family:inherit;font-size:16px}
+  b,strong{font-weight:800}
+
+  /* ── 상단 ───────────────────────────────── */
+  .topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:2px 4px 0}
+  h1{font-size:18px;font-weight:800;letter-spacing:-.03em}
+  .topbar-sub{margin-top:2px;font-size:11.5px;color:var(--ink-2);font-weight:600}
+  .icon-btn{width:36px;height:36px;flex:0 0 36px;border-radius:12px;background:#fff;box-shadow:var(--sh);display:flex;align-items:center;justify-content:center;color:var(--ink-2)}
+  .icon-btn:active{background:#eef3f1}
+
+  /* ── 월 요약 히어로 ─────────────────────── */
+  .hero{
+    position:relative;overflow:hidden;margin-top:10px;border-radius:20px;padding:13px 15px 12px;color:#fff;
+    background:linear-gradient(148deg,#0e2a47 0%,#12415a 46%,#0d7f68 100%);
+    box-shadow:0 10px 26px rgba(15,44,74,.2);
+  }
+  .hero::before{
+    content:"";position:absolute;right:-46px;top:-56px;width:170px;height:170px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.16),rgba(255,255,255,0) 70%);
+  }
+  .hero::after{
+    content:"";position:absolute;left:-30px;bottom:-70px;width:140px;height:140px;border-radius:50%;
+    background:radial-gradient(circle,rgba(88,226,184,.18),rgba(88,226,184,0) 70%);
+  }
+  .monthnav{position:relative;display:flex;align-items:center;gap:4px}
+  .mnav-btn{
+    width:30px;height:30px;flex:0 0 30px;border-radius:10px;background:rgba(255,255,255,.14);
+    display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;color:#fff;line-height:1;
+  }
+  .mnav-btn:active{background:rgba(255,255,255,.26)}
+  .monthlabel{
+    flex:1;min-width:0;text-align:center;font-size:13.5px;font-weight:800;letter-spacing:-.01em;color:#eaf6f2;
+    padding:5px 2px;white-space:nowrap;
+  }
+  .monthlabel span{font-size:9px;opacity:.7;margin-left:3px;vertical-align:1px}
+
+  .hero-lbl{position:relative;margin-top:11px;font-size:12px;font-weight:700;color:rgba(255,255,255,.74);letter-spacing:.01em}
+  .hero-amt{position:relative;margin-top:1px;font-size:34px;line-height:1.12;font-weight:800;letter-spacing:-.035em;font-variant-numeric:tabular-nums;word-break:keep-all}
+  .hero-amt.sm{font-size:30px}
+  .hero-amt.xs{font-size:25px}
+  .hero-amt .won{font-size:18px;font-weight:700;color:rgba(255,255,255,.82);margin-left:2px;letter-spacing:0}
+  .hero-soon{position:relative;margin-top:4px;font-size:12px;font-weight:600;color:rgba(255,255,255,.62)}
+  .hero-soon.on{color:#ffe0a8}
+  .hero-soon b{font-weight:800}
+
+  .typebadges{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+  .tb{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:7px 8px 8px;min-width:0}
+  .tb-l{display:block;font-size:10.5px;font-weight:700;color:rgba(255,255,255,.72);white-space:nowrap;letter-spacing:-.01em}
+  .tb-v{display:block;margin-top:2px;font-size:13.5px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tb-v em{font-style:normal;font-size:10px;font-weight:700;color:rgba(255,255,255,.7);margin-left:1px}
+  .tb-s{display:block;margin-top:1px;font-size:9.5px;font-weight:700;color:#ffd79a;white-space:nowrap;letter-spacing:-.02em}
+
+  .hero-foot{
+    position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+    margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.16);
+  }
+  .hf-lbl{font-size:11.5px;font-weight:700;color:rgba(255,255,255,.7)}
+  .hf-amt{font-size:15px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#fff;white-space:nowrap}
+  .hf-amt small{font-size:10px;font-weight:700;color:rgba(255,255,255,.6);margin-left:4px}
+
+  /* ── 카드 ───────────────────────────────── */
+  .card{margin-top:11px;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:14px 14px 12px}
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+  h2{font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+  .card-sub{font-size:11.5px;color:var(--ink-3);font-weight:600;white-space:nowrap}
+
+  /* 어플별 */
+  .approw{display:block;width:100%;text-align:left;padding:9px 8px;border-radius:12px;border:1px solid transparent}
+  .approw + .approw{margin-top:1px}
+  .approw.on{background:var(--teal-soft);border-color:#c4ebdb}
+  .approw:active{background:#eef5f2}
+  .ar-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .ar-name{font-size:13.5px;font-weight:700;color:var(--ink);min-width:0;overflow-wrap:anywhere;letter-spacing:-.01em}
+  .ar-amt{font-size:14px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .ar-amt em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--ink-2);margin-left:1px}
+  .ar-amt.soon{color:var(--amber)}
+  .ar-amt.soon em{color:#a3742a}
+  .track{position:relative;height:6px;border-radius:99px;background:#edf2f0;margin-top:6px;overflow:hidden}
+  .track.tall{height:7px}
+  .td{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#15b489,#0b8a68);border-radius:99px}
+  .ts{position:absolute;top:0;bottom:0;border-radius:99px;background:repeating-linear-gradient(45deg,#efc583,#efc583 4px,#f8dcb4 4px,#f8dcb4 8px)}
+  .ar-sub{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px;font-size:11px;font-weight:600;color:var(--ink-3)}
+  .ar-sub .soon{color:var(--amber)}
+  .appadd{margin-top:9px;padding-top:10px;border-top:1px dashed var(--line)}
+
+  /* 기록 내역 */
+  .filterbar{margin:-2px 0 4px}
+  .fchip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;color:var(--teal-d);background:var(--teal-soft);border-radius:9px;padding:5px 9px;max-width:100%}
+  .fchip span{font-size:10px;opacity:.75}
+  .reclist{margin-top:2px}
+  .rec{padding:10px 2px;border-bottom:1px solid var(--line);border-radius:10px}
+  .rec:last-child{border-bottom:0}
+  .rec:active{background:#f7faf9}
+  .rec-main{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .rec-l{display:flex;align-items:baseline;gap:7px;min-width:0}
+  .rec-date{font-size:11px;font-weight:700;color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums;flex:0 0 auto}
+  .rec-app{font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em;min-width:0;overflow-wrap:anywhere}
+  .rec-amt{flex:0 0 auto;font-size:14.5px;font-weight:800;color:var(--teal-d);letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .rec-amt em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--ink-2);margin-left:1px}
+  .rec.soon .rec-amt{color:var(--amber)}
+  .rec.soon .rec-amt em{color:#a3742a}
+  .rec-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:5px}
+  .tag{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:7px;line-height:1.55;white-space:nowrap}
+  .t-cash{background:var(--teal-soft);color:#0a7c5d}
+  .t-gift{background:var(--violet-soft);color:#5a45b0}
+  .t-point{background:var(--blue-soft);color:#2a5fae}
+  .t-done{background:#f0f4f3;color:#5c6d7e}
+  .t-soon{background:var(--amber-soft);color:#94630f;border:1px dashed #e6c894}
+  .rec-foot{display:flex;align-items:center;gap:8px;margin-top:5px}
+  .rec-memo{flex:1;min-width:0;font-size:11.5px;font-weight:500;color:var(--ink-2);line-height:1.4;overflow-wrap:anywhere}
+  .done-btn{flex:0 0 auto;font-size:11px;font-weight:800;color:#0a7c5d;background:var(--teal-soft);border:1px solid #c4ebdb;padding:5px 9px;border-radius:9px;white-space:nowrap}
+  .done-btn:active{background:#d3f0e4}
+
+  /* 월별 누적 */
+  .seg{display:flex;gap:3px;background:#f1f4f3;border-radius:11px;padding:3px;flex:0 0 auto}
+  .seg button{flex:1;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700;color:var(--ink-2);white-space:nowrap;letter-spacing:-.01em}
+  .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(16,36,32,.1)}
+  .trend{margin-top:2px}
+  .trow{display:block;width:100%;text-align:left;padding:9px 8px;border-radius:12px;border:1px solid transparent}
+  .trow + .trow{margin-top:1px}
+  .trow.on{background:#f0f8f5;border-color:#d5ece2}
+  .trow:active{background:#eef5f2}
+  .tr-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .tr-m{font-size:12.5px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+  .trow.on .tr-m{color:var(--teal-d)}
+  .tr-v{font-size:13.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .tr-v em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--ink-2);margin-left:1px}
+  .tr-v.zero{color:var(--ink-3)}
+  .tr-sub{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-top:5px;font-size:10.5px;font-weight:600;color:var(--ink-3)}
+  .tr-sub .soon{color:var(--amber)}
+  .tr-sub .cum{font-weight:700;color:var(--ink-2)}
+  .empty{padding:16px 6px;text-align:center;font-size:12.5px;line-height:1.6;color:var(--ink-3);font-weight:600}
+  .empty b{color:var(--teal-d)}
+  .footnote{margin:14px 6px 4px;font-size:11px;line-height:1.5;color:var(--ink-3);text-align:center;font-weight:500}
+
+  /* ── 하단 고정 버튼 ─────────────────────── */
+  .fabbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;pointer-events:none;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    background:linear-gradient(to top,rgba(242,246,245,.99) 58%,rgba(242,246,245,.82) 84%,rgba(242,246,245,0));
+  }
+  .fab{
+    pointer-events:auto;width:100%;max-width:456px;height:50px;border-radius:15px;
+    background:linear-gradient(135deg,#12a97f,#0a7459);color:#fff;font-size:15px;font-weight:800;letter-spacing:-.01em;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    box-shadow:0 8px 20px rgba(10,116,89,.28);
+  }
+  .fab:active{transform:translateY(1px)}
+
+  /* ── 시트(모달) ─────────────────────────── */
+  .overlay{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;background:rgba(9,25,35,.44)}
+  .overlay[hidden]{display:none}
+  .sheet{
+    width:100%;max-width:480px;max-height:90vh;display:flex;flex-direction:column;
+    background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -8px 30px rgba(9,25,35,.18);
+    animation:up .2s ease;
+  }
+  @keyframes up{from{transform:translateY(20px);opacity:.5}to{transform:none;opacity:1}}
+  .sheet.small{max-height:none}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 16px 6px}
+  .sheet-head h3{font-size:16px;font-weight:800;letter-spacing:-.02em}
+  .x{font-size:12.5px;font-weight:700;color:var(--ink-2);background:#f1f4f3;padding:7px 11px;border-radius:10px;flex:0 0 auto}
+  .x:active{background:#e7ecea}
+  .sheet-body{padding:2px 16px 10px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .sheet-foot{display:flex;gap:8px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff}
+  .btn{flex:1;height:48px;border-radius:14px;font-size:14.5px;font-weight:800;letter-spacing:-.01em}
+  .btn.primary{background:linear-gradient(135deg,#12a97f,#0a7459);color:#fff;box-shadow:0 6px 16px rgba(10,116,89,.24)}
+  .btn.primary:active{transform:translateY(1px)}
+  .btn.ghost{flex:0 0 90px;background:#f2f5f4;color:var(--ink-2)}
+  .btn.danger{flex:0 0 90px;background:var(--red-soft);color:var(--red)}
+
+  .fl{display:block;margin:13px 0 6px;font-size:11.5px;font-weight:800;color:var(--ink-2);letter-spacing:.01em}
+  .fl .opt{font-weight:600;color:var(--ink-3)}
+  .inp{
+    display:block;width:100%;height:46px;padding:0 12px;border:1px solid #dfe7e4;border-radius:12px;
+    background:#fbfdfc;color:var(--ink);font-size:16px;font-weight:600;appearance:none;-webkit-appearance:none;
+  }
+  .inp:focus{outline:none;border-color:#7fd0b5;box-shadow:0 0 0 3px rgba(15,157,120,.13);background:#fff}
+  .inp::placeholder{color:#b3bfc8;font-weight:500}
+  .ta{height:auto;padding:10px 12px;line-height:1.45;resize:none;font-size:15px}
+  .amtwrap{position:relative}
+  .amtinp{padding-right:34px;text-align:right;font-size:19px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .amtunit{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:700;color:var(--ink-2)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font-size:12.5px;font-weight:700;color:var(--ink-2);background:#f2f5f4;border:1px solid transparent;padding:8px 11px;border-radius:11px;white-space:nowrap;letter-spacing:-.01em}
+  .chip.on{background:var(--teal-soft);border-color:#9fdfc8;color:#0a7c5d}
+  .chip.add{background:#fff;border:1px dashed #a9d9c9;color:var(--teal-d)}
+  .chip.quick{font-size:12px;padding:7px 10px;background:#f4f7f6}
+  .chip.quick:active{background:#e8f0ed}
+  .seg.types button.on{color:#0a7c5d}
+  .seg.status button.on{color:var(--ink)}
+  .err{margin:10px 0 2px;font-size:12px;font-weight:700;color:var(--red)}
+  .err[hidden]{display:none}
+
+  .info-box{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 4px}
+  .info-box div{background:#f4f8f6;border-radius:12px;padding:9px 6px;text-align:center;min-width:0}
+  .info-box span{display:block;font-size:10.5px;font-weight:700;color:var(--ink-3);white-space:nowrap}
+  .info-box b{display:block;margin-top:2px;font-size:13px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .rowbtn{
+    display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:13px 12px;margin-top:7px;
+    border-radius:13px;background:#f7faf9;border:1px solid #e8efec;font-size:13.5px;font-weight:700;color:var(--ink);letter-spacing:-.01em;
+  }
+  .rowbtn:active{background:#eef5f2}
+  .rowbtn .ic{flex:0 0 22px;font-size:14px;text-align:center}
+  .rowbtn small{display:block;margin-top:1px;font-size:11px;font-weight:600;color:var(--ink-3)}
+  .hint{margin-top:11px;font-size:11px;line-height:1.6;color:var(--ink-3);font-weight:500}
+  .cfdesc{font-size:13px;line-height:1.6;color:var(--ink-2);font-weight:600;padding:2px 0 6px}
+
+  /* 월 선택 */
+  .mp-year{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 4px}
+  .mp-year b{font-size:15px;font-weight:800;letter-spacing:-.02em}
+  .mp-year button{width:34px;height:34px;border-radius:11px;background:#f2f5f4;font-size:16px;font-weight:700;color:var(--ink-2);line-height:1}
+  .mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+  .mgrid button{padding:12px 0;border-radius:11px;background:#f4f7f6;font-size:13px;font-weight:700;color:var(--ink-2)}
+  .mgrid button.on{background:var(--teal-soft);color:#0a7c5d;box-shadow:inset 0 0 0 1.5px #8fd6bd}
+
+  /* 토스트 */
+  .toast{
+    position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));z-index:60;
+    transform:translateX(-50%) translateY(6px);opacity:0;transition:opacity .18s,transform .18s;
+    background:rgba(14,36,52,.94);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:-.01em;
+    padding:9px 14px;border-radius:12px;max-width:88vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;
+  }
+  .toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div>
+      <h1>앱테크 기록장</h1>
+      <p class="topbar-sub">어플마다 모은 돈, 한눈에</p>
+    </div>
+    <button class="icon-btn" id="btnSettings" aria-label="더보기·백업">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3.1"></circle>
+        <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.3a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.7 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.7 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.7a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.7a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.3 9v.09A1.7 1.7 0 0 0 20.86 10H21a2 2 0 1 1 0 4h-.09A1.7 1.7 0 0 0 19.4 15z"></path>
+      </svg>
+    </button>
+  </header>
+
+  <section class="hero" aria-label="월별 요약">
+    <div class="monthnav">
+      <button class="mnav-btn" id="prevMonth" aria-label="이전 달">‹</button>
+      <button class="monthlabel" id="monthLabel">2026년 11월<span>▾</span></button>
+      <button class="mnav-btn" id="nextMonth" aria-label="다음 달">›</button>
+    </div>
+    <p class="hero-lbl">이번 달 확정 합계</p>
+    <p class="hero-amt" id="monthTotal">0<span class="won">원</span></p>
+    <p class="hero-soon" id="monthSoon">이번 달 지급 예정 없음</p>
+    <div class="typebadges" id="typeBadges"></div>
+    <div class="hero-foot">
+      <span class="hf-lbl">전체 누적</span>
+      <span class="hf-amt" id="allTotal">0원</span>
+    </div>
+  </section>
+
+  <section class="card" id="appCard">
+    <div class="card-head">
+      <h2>어플별 집계</h2>
+      <span class="card-sub" id="appHeadSub"></span>
+    </div>
+    <div class="applist" id="appList"></div>
+    <div class="appadd">
+      <div class="chips" id="appAddRow"></div>
+    </div>
+  </section>
+
+  <section class="card" id="recCard">
+    <div class="card-head">
+      <h2>기록 내역</h2>
+      <span class="card-sub" id="recSub"></span>
+    </div>
+    <div class="filterbar" id="filterBar"></div>
+    <div class="reclist" id="recList"></div>
+  </section>
+
+  <section class="card" id="trendCard">
+    <div class="card-head">
+      <h2>월별 누적</h2>
+      <div class="seg" id="trendSeg" role="tablist">
+        <button data-range="year" class="on" role="tab">올해</button>
+        <button data-range="all" role="tab">전체</button>
+      </div>
+    </div>
+    <div class="trend" id="trendList"></div>
+  </section>
+
+  <p class="footnote">기록은 이 기기 브라우저에만 저장돼요.<br>휴대폰을 바꾸기 전에는 오른쪽 위 ⚙️에서 백업해 두세요.</p>
+</div>
+
+<div class="fabbar">
+  <button class="fab" id="btnAdd">＋ 기록 추가</button>
+</div>
+
+<!-- 기록 추가/수정 -->
+<div class="overlay" id="ovRecord" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="recTitle">
+    <div class="sheet-head">
+      <h3 id="recTitle">기록 추가</h3>
+      <button class="x" data-close="ovRecord">닫기</button>
+    </div>
+    <div class="sheet-body">
+      <label class="fl" for="fDate">날짜</label>
+      <input type="date" id="fDate" class="inp">
+
+      <label class="fl">어플</label>
+      <div class="chips" id="fAppChips"></div>
+      <input type="text" id="fAppCustom" class="inp" placeholder="어플 이름 입력 (예: 토스)" maxlength="20" hidden style="margin-top:6px">
+
+      <label class="fl">구분</label>
+      <div class="seg types" id="fType"></div>
+
+      <label class="fl" for="fAmount">금액</label>
+      <div class="amtwrap">
+        <input type="text" id="fAmount" class="inp amtinp" inputmode="numeric" placeholder="0" autocomplete="off">
+        <span class="amtunit">원</span>
+      </div>
+      <div class="chips" id="fQuick" style="margin-top:7px"></div>
+
+      <label class="fl">상태</label>
+      <div class="seg status" id="fStatus"></div>
+
+      <label class="fl" for="fMemo">메모 <span class="opt">(선택)</span></label>
+      <textarea id="fMemo" class="inp ta" rows="2" maxlength="60" placeholder="예: 12/12 지급 예정"></textarea>
+
+      <p class="err" id="fErr" hidden></p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn danger" id="btnDelete" hidden>삭제</button>
+      <button class="btn primary" id="btnSave">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 월 선택 -->
+<div class="overlay" id="ovMonth" hidden>
+  <div class="sheet small" role="dialog" aria-modal="true" aria-label="월 선택">
+    <div class="sheet-head">
+      <h3>월 선택</h3>
+      <button class="x" data-close="ovMonth">닫기</button>
+    </div>
+    <div class="sheet-body">
+      <div class="mp-year">
+        <button id="mpPrev" aria-label="이전 해">‹</button>
+        <b id="mpYear">2026년</b>
+        <button id="mpNext" aria-label="다음 해">›</button>
+      </div>
+      <div class="mgrid" id="mpGrid"></div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn ghost" id="mpToday">이번 달</button>
+      <button class="btn primary" data-close="ovMonth">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 더보기 / 백업 -->
+<div class="overlay" id="ovSettings" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="더보기">
+    <div class="sheet-head">
+      <h3>더보기</h3>
+      <button class="x" data-close="ovSettings">닫기</button>
+    </div>
+    <div class="sheet-body">
+      <div class="info-box">
+        <div><span>기록</span><b id="stCount">0건</b></div>
+        <div><span>등록 어플</span><b id="stApps">0개</b></div>
+        <div><span>전체 누적</span><b id="stTotal">0원</b></div>
+      </div>
+      <button class="rowbtn" id="btnExport">
+        <span class="ic">⬇</span>
+        <span>기록 내보내기<small>JSON 파일로 저장 (백업)</small></span>
+      </button>
+      <button class="rowbtn" id="btnCopy">
+        <span class="ic">⧉</span>
+        <span>JSON 복사하기<small>메모장·카톡 나에게 보내기에 붙여넣기</small></span>
+      </button>
+      <button class="rowbtn" id="btnImport">
+        <span class="ic">⬆</span>
+        <span>기록 불러오기<small>백업한 JSON 파일로 되돌리기</small></span>
+      </button>
+      <input type="file" id="fileImport" accept="application/json,.json" hidden>
+      <p class="hint">기록은 이 브라우저(이 기기)에만 저장돼요. 앱을 지우거나 브라우저 저장 공간을 비우면 기록도 지워지니, 가끔 백업해 두세요. 불러오기는 지금 기록을 백업 파일 내용으로 바꿔요.</p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn primary" data-close="ovSettings">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 확인 -->
+<div class="overlay" id="ovConfirm" hidden>
+  <div class="sheet small" role="dialog" aria-modal="true" aria-labelledby="cfTitle">
+    <div class="sheet-head"><h3 id="cfTitle">확인</h3></div>
+    <div class="sheet-body"><p class="cfdesc" id="cfDesc"></p></div>
+    <div class="sheet-foot">
+      <button class="btn ghost" id="cfNo">취소</button>
+      <button class="btn primary" id="cfYes">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- 어플 추가 -->
+<div class="overlay" id="ovAppAdd" hidden>
+  <div class="sheet small" role="dialog" aria-modal="true" aria-labelledby="aaTitle">
+    <div class="sheet-head">
+      <h3 id="aaTitle">어플 추가</h3>
+      <button class="x" data-close="ovAppAdd">닫기</button>
+    </div>
+    <div class="sheet-body">
+      <label class="fl" for="fNewApp">새 어플 이름</label>
+      <input type="text" id="fNewApp" class="inp" placeholder="예: 토스, 캐시워크, 리브메이트" maxlength="20">
+      <p class="hint">여기서 추가한 어플은 기록 추가할 때 칩으로 나와요.</p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn ghost" data-close="ovAppAdd">취소</button>
+      <button class="btn primary" id="btnAppAddSave">추가</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ── 기본값 ─────────────────────────────── */
+  var KEY = 'jungsuk.apptechTracker.v1';
+  var PRESET_APPS = ['서베이링크','패널나우','헤이폴','네이버페이 포인트','애드포스트','기프티콘/이벤트'];
+  var TYPES = [
+    { name:'현금 환급', cls:'t-cash' },
+    { name:'기프티콘 교환', cls:'t-gift' },
+    { name:'포인트 적립', cls:'t-point' }
+  ];
+  var TYPE_NAMES = TYPES.map(function(t){ return t.name; });
+  var QUICK = [1000, 5000, 10000];
+
+  // 최초 1회만 넣는 시작 기록 (이후 사용자가 지워도 되살아나지 않음)
+  var SEED = [
+    { date:'2026-11-13', app:'서베이링크', type:'현금 환급', amount:6000, status:'완료', memo:'첫 계좌 환급' },
+    { date:'2026-11-28', app:'네이버페이 포인트', type:'포인트 적립', amount:150, status:'완료', memo:'포토 리뷰 적립' },
+    { date:'2026-11-28', app:'애드포스트', type:'포인트 적립', amount:50000, status:'예정', memo:'Npay 머니 전환 신청 (12/12 지급예정)' }
+  ];
+
+  /* ── 도우미 ─────────────────────────────── */
+  function $(id){ return document.getElementById(id); }
+  function pad(n){ return String(n).length < 2 ? '0' + n : String(n); }
+  function fmt(n){ return Number(n || 0).toLocaleString('ko-KR'); }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(m){
+      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m];
+    });
+  }
+  function todayStr(){
+    var d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function validDate(s){ return /^\d{4}-\d{2}-\d{2}$/.test(String(s || '')) && !isNaN(new Date(String(s) + 'T00:00:00').getTime()); }
+  function ymOf(s){ return String(s || '').slice(0, 7); }
+  function ymLabel(ym){
+    var p = String(ym || '').split('-');
+    return p[0] + '년 ' + Number(p[1]) + '월';
+  }
+  function ymAdd(ym, delta){
+    var p = String(ym).split('-'), y = Number(p[0]), m = Number(p[1]) + delta;
+    while (m < 1) { m += 12; y--; }
+    while (m > 12) { m -= 12; y++; }
+    return y + '-' + pad(m);
+  }
+  function uid(){
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+  function uniq(arr){
+    var out = [], seen = {};
+    arr.forEach(function(v){
+      var s = String(v == null ? '' : v).trim();
+      if (!s || seen[s]) return;
+      seen[s] = true;
+      out.push(s);
+    });
+    return out;
+  }
+
+  /* ── 저장 ───────────────────────────────── */
+  function normRecord(r){
+    r = r || {};
+    var rawAmt = String(r.amount == null ? '' : r.amount).replace(/[^\d.]/g, '');
+    var amt = Math.round(Number(rawAmt) || 0);
+    if (!isFinite(amt) || amt < 0) amt = 0;
+    var app = String(r.app == null ? '' : r.app).trim().slice(0, 20);
+    return {
+      id: (typeof r.id === 'string' && r.id) ? r.id : uid(),
+      date: validDate(r.date) ? String(r.date).slice(0, 10) : todayStr(),
+      app: app || '기타',
+      type: TYPE_NAMES.indexOf(r.type) >= 0 ? r.type : '포인트 적립',
+      amount: Math.min(amt, 999999999),
+      status: r.status === '예정' ? '예정' : '완료',
+      memo: String(r.memo == null ? '' : r.memo).slice(0, 80),
+      created: Number(r.created) || Date.now()
+    };
+  }
+
+  function seedState(){
+    var now = Date.now();
+    return {
+      seeded: true,
+      apps: PRESET_APPS.slice(),
+      records: SEED.map(function(s, i){
+        var rec = {};
+        for (var k in s) { if (Object.prototype.hasOwnProperty.call(s, k)) rec[k] = s[k]; }
+        rec.id = 'seed' + i;
+        rec.created = now + i;
+        return normRecord(rec);
+      })
+    };
+  }
+
+  function loadState(){
+    var raw = null;
+    try { raw = localStorage.getItem(KEY); } catch (e) { raw = null; }
+    if (raw) {
+      try {
+        var p = JSON.parse(raw);
+        if (p && Object.prototype.toString.call(p.records) === '[object Array]') {
+          var apps = (Object.prototype.toString.call(p.apps) === '[object Array]') ? p.apps : [];
+          return {
+            seeded: true,
+            apps: uniq(PRESET_APPS.concat(apps)),
+            records: p.records.map(normRecord)
+          };
+        }
+      } catch (e) {
+        try { localStorage.setItem(KEY + '.broken.' + Date.now(), raw); } catch (e2) {}
+      }
+    }
+    return seedState();
+  }
+
+  var S = loadState();
+  var V = { ym: todayStr().slice(0, 7), app: null, range: 'year' };
+
+  function save(){
+    try {
+      localStorage.setItem(KEY, JSON.stringify(S));
+      return true;
+    } catch (e) {
+      toast('저장 공간이 부족해 저장하지 못했어요');
+      return false;
+    }
+  }
+
+  /* ── 토스트 ─────────────────────────────── */
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('on');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('on'); }, 2200);
+  }
+
+  /* ── 시트 열고 닫기 ─────────────────────── */
+  function show(id){ var el = $(id); if (el) el.hidden = false; }
+  function hide(id){ var el = $(id); if (el) el.hidden = true; }
+  function closeAll(){
+    ['ovRecord','ovMonth','ovSettings','ovConfirm','ovAppAdd'].forEach(hide);
+  }
+
+  document.addEventListener('click', function(e){
+    var c = e.target.closest ? e.target.closest('[data-close]') : null;
+    if (c) { hide(c.getAttribute('data-close')); return; }
+    if (e.target.classList && e.target.classList.contains('overlay')) {
+      var id = e.target.id;
+      if (id !== 'ovConfirm') hide(id);
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') closeAll();
+  });
+
+  /* ── 월 목록 / 합계 ─────────────────────── */
+  function monthRecords(ym){
+    return S.records.filter(function(r){ return ymOf(r.date) === ym; });
+  }
+  function sumDone(list){
+    return list.reduce(function(a, r){ return a + (r.status === '완료' ? r.amount : 0); }, 0);
+  }
+  function sumSoon(list){
+    return list.reduce(function(a, r){ return a + (r.status === '예정' ? r.amount : 0); }, 0);
+  }
+
+  /* ── 히어로 ─────────────────────────────── */
+  function renderHero(){
+    var list = monthRecords(V.ym);
+    var done = sumDone(list);
+    var soon = sumSoon(list);
+    var allDone = sumDone(S.records);
+
+    $('monthLabel').innerHTML = esc(ymLabel(V.ym)) + '<span>▾</span>';
+
+    var amtStr = fmt(done);
+    var t = $('monthTotal');
+    t.className = 'hero-amt' + (amtStr.length >= 10 ? ' xs' : (amtStr.length >= 8 ? ' sm' : ''));
+    t.innerHTML = esc(amtStr) + '<span class="won">원</span>';
+
+    var soonEl = $('monthSoon');
+    if (soon > 0) {
+      soonEl.className = 'hero-soon on';
+      soonEl.innerHTML = '지급 예정 <b>' + esc(fmt(soon)) + '원</b>';
+    } else {
+      soonEl.className = 'hero-soon';
+      soonEl.textContent = '이번 달 지급 예정 없음';
+    }
+
+    $('allTotal').innerHTML = esc(fmt(allDone)) + '원';
+
+    $('typeBadges').innerHTML = TYPES.map(function(tp){
+      var sub = list.filter(function(r){ return r.type === tp.name; });
+      var d = sumDone(sub), s = sumSoon(sub);
+      return '<div class="tb"><span class="tb-l">' + esc(tp.name) + '</span>'
+        + '<b class="tb-v">' + esc(fmt(d)) + '<em>원</em></b>'
+        + (s > 0 ? '<span class="tb-s">예정 ' + esc(fmt(s)) + '</span>' : '')
+        + '</div>';
+    }).join('');
+  }
+
+  /* ── 어플별 집계 ────────────────────────── */
+  function renderApps(){
+    var list = monthRecords(V.ym);
+    var map = {}, order = [];
+    list.forEach(function(r){
+      if (!map[r.app]) { map[r.app] = { done: 0, soon: 0, n: 0 }; order.push(r.app); }
+      var o = map[r.app];
+      o.n++;
+      if (r.status === '완료') o.done += r.amount;
+      else o.soon += r.amount;
+    });
+    var rows = order.map(function(name){
+      return { name: name, o: map[name] };
+    }).sort(function(a, b){
+      var d = (b.o.done + b.o.soon) - (a.o.done + a.o.soon);
+      return d !== 0 ? d : a.name.localeCompare(b.name, 'ko');
+    });
+
+    $('appHeadSub').textContent = ymLabel(V.ym) + (rows.length ? ' · ' + rows.length + '개' : '');
+
+    if (!rows.length) {
+      $('appList').innerHTML = '<p class="empty">이 달에는 아직 기록이 없어요.<br><b>＋ 기록 추가</b>로 첫 기록을 남겨보세요.</p>';
+      return;
+    }
+
+    var max = 1;
+    rows.forEach(function(r){ max = Math.max(max, r.o.done + r.o.soon); });
+
+    $('appList').innerHTML = rows.map(function(row){
+      var o = row.o, w1 = o.done / max * 100, w2 = o.soon / max * 100;
+      var amt = o.done > 0
+        ? '<span class="ar-amt">' + esc(fmt(o.done)) + '<em>원</em></span>'
+        : '<span class="ar-amt soon">' + esc(fmt(o.soon)) + '<em>원</em></span>';
+      var sub = '<span>' + o.n + '건</span>' + (o.done > 0 && o.soon > 0 ? '<span class="soon">예정 ' + esc(fmt(o.soon)) + '원</span>' : '');
+      return '<button class="approw' + (V.app === row.name ? ' on' : '') + '" data-app="' + esc(row.name) + '" aria-pressed="' + (V.app === row.name) + '">'
+        + '<div class="ar-top"><span class="ar-name">' + esc(row.name) + '</span>' + amt + '</div>'
+        + '<div class="track"><i class="td" style="width:' + w1.toFixed(2) + '%"></i>'
+        + (o.soon > 0 ? '<i class="ts" style="left:' + w1.toFixed(2) + '%;width:' + w2.toFixed(2) + '%"></i>' : '')
+        + '</div>'
+        + '<div class="ar-sub">' + sub + '</div>'
+        + '</button>';
+    }).join('');
+  }
+
+  function renderAppAdd(){
+    $('appAddRow').innerHTML = '<button class="chip add" id="chipAppAdd">＋ 어플 추가</button>';
+  }
+
+  /* ── 기록 내역 ──────────────────────────── */
+  function renderRecords(){
+    var list = monthRecords(V.ym);
+    if (V.app) list = list.filter(function(r){ return r.app === V.app; });
+    list.sort(function(a, b){
+      if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+      return b.created - a.created;
+    });
+
+    $('recSub').textContent = list.length + '건';
+    $('filterBar').innerHTML = V.app
+      ? '<button class="fchip" id="clearFilter">' + esc(V.app) + ' <span>✕</span></button>'
+      : '';
+
+    if (!list.length) {
+      $('recList').innerHTML = '<p class="empty">'
+        + (V.app ? '이 달에 <b>' + esc(V.app) + '</b> 기록이 없어요.' : '이 달에 남긴 기록이 없어요.')
+        + '</p>';
+      return;
+    }
+
+    $('recList').innerHTML = list.map(function(r){
+      var d = r.date.slice(5).replace('-', '/');
+      var tp = null;
+      TYPES.forEach(function(t){ if (t.name === r.type) tp = t; });
+      var tcls = tp ? tp.cls : 't-point';
+      var soon = r.status === '예정';
+      var foot = '';
+      if (r.memo || soon) {
+        foot = '<div class="rec-foot">'
+          + '<span class="rec-memo">' + esc(r.memo) + '</span>'
+          + (soon ? '<button class="done-btn" data-done="' + esc(r.id) + '">완료로</button>' : '')
+          + '</div>';
+      }
+      return '<div class="rec' + (soon ? ' soon' : '') + '" data-id="' + esc(r.id) + '" role="button" tabindex="0" aria-label="' + esc(r.app + ' ' + fmt(r.amount) + '원 기록 수정') + '">'
+        + '<div class="rec-main">'
+        + '<div class="rec-l"><span class="rec-date">' + esc(d) + '</span><span class="rec-app">' + esc(r.app) + '</span></div>'
+        + '<span class="rec-amt">+' + esc(fmt(r.amount)) + '<em>원</em></span>'
+        + '</div>'
+        + '<div class="rec-meta"><span class="tag ' + tcls + '">' + esc(r.type) + '</span>'
+        + '<span class="tag ' + (soon ? 't-soon' : 't-done') + '">' + esc(r.status) + '</span></div>'
+        + foot
+        + '</div>';
+    }).join('');
+  }
+
+  /* ── 월별 누적 ──────────────────────────── */
+  function renderTrend(){
+    var year = V.ym.slice(0, 4);
+    var totals = {};
+    S.records.forEach(function(r){
+      var m = ymOf(r.date);
+      if (!totals[m]) totals[m] = { done: 0, soon: 0 };
+      if (r.status === '완료') totals[m].done += r.amount;
+      else totals[m].soon += r.amount;
+    });
+
+    var months = Object.keys(totals);
+    if (V.range === 'year') months = months.filter(function(m){ return m.slice(0, 4) === year; });
+    // 지금 보고 있는 달은 기록이 없어도 목록에 보여 준다
+    if (months.indexOf(V.ym) < 0 && (V.range === 'all' || V.ym.slice(0, 4) === year)) {
+      months.push(V.ym);
+      if (!totals[V.ym]) totals[V.ym] = { done: 0, soon: 0 };
+    }
+    if (!months.length) {
+      $('trendList').innerHTML = '<p class="empty">' + (V.range === 'year' ? '올해' : '아직') + ' 쌓인 기록이 없어요.</p>';
+      return;
+    }
+
+    months.sort(function(a, b){ return a < b ? 1 : -1; });
+
+    // 그 달까지의 누적(완료 기준)
+    var cum = {};
+    var running = 0;
+    Object.keys(totals).sort().forEach(function(m){
+      running += totals[m].done;
+      cum[m] = running;
+    });
+
+    var max = 1;
+    months.forEach(function(m){ max = Math.max(max, totals[m].done); });
+
+    $('trendList').innerHTML = months.map(function(m){
+      var o = totals[m], w = o.done / max * 100;
+      var parts = [];
+      if (o.soon > 0) parts.push('<span class="soon">예정 ' + esc(fmt(o.soon)) + '원</span>');
+      parts.push('<span class="cum">누적 ' + esc(fmt(cum[m])) + '원</span>');
+      return '<button class="trow' + (m === V.ym ? ' on' : '') + '" data-ym="' + esc(m) + '">'
+        + '<div class="tr-top"><span class="tr-m">' + esc(ymLabel(m)) + '</span>'
+        + '<span class="tr-v' + (o.done ? '' : ' zero') + '">' + esc(fmt(o.done)) + '<em>원</em></span></div>'
+        + '<div class="track tall"><i class="td" style="width:' + w.toFixed(2) + '%"></i></div>'
+        + '<div class="tr-sub">' + parts.join('') + '</div>'
+        + '</button>';
+    }).join('');
+  }
+
+  /* ── 전체 렌더 ──────────────────────────── */
+  function renderAll(){
+    renderHero();
+    renderApps();
+    renderAppAdd();
+    renderRecords();
+    renderTrend();
+    document.querySelectorAll('#trendSeg button').forEach(function(b){
+      b.classList.toggle('on', V.range === (b.getAttribute('data-range')));
+    });
+  }
+
+  /* ── 월 이동 ────────────────────────────── */
+  function setMonth(ym){
+    V.ym = ym;
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ── 월 선택 시트 ───────────────────────── */
+  var pickYear = Number(V.ym.slice(0, 4));
+  function drawMonthPicker(){
+    $('mpYear').textContent = pickYear + '년';
+    var html = '';
+    for (var i = 1; i <= 12; i++) {
+      var key = pickYear + '-' + pad(i);
+      html += '<button data-ym="' + key + '" class="' + (key === V.ym ? 'on' : '') + '">' + i + '월</button>';
+    }
+    $('mpGrid').innerHTML = html;
+  }
+
+  /* ── 기록 시트 ──────────────────────────── */
+  var form = { id: null, date: '', app: '', type: '포인트 적립', amount: 0, status: '완료', memo: '', custom: false };
+
+  function defaultDate(){
+    var now = todayStr();
+    if (ymOf(now) === V.ym) return now;
+    return V.ym + '-01';
+  }
+
+  function openRecord(id){
+    var rec = null;
+    if (id) {
+      S.records.forEach(function(r){ if (r.id === id) rec = r; });
+      if (!rec) return;
+    }
+    form = {
+      id: rec ? rec.id : null,
+      date: rec ? rec.date : defaultDate(),
+      app: rec ? rec.app : (V.app || ''),
+      type: rec ? rec.type : '포인트 적립',
+      amount: rec ? rec.amount : 0,
+      status: rec ? rec.status : '완료',
+      memo: rec ? rec.memo : '',
+      custom: false
+    };
+    if (!form.app) form.app = PRESET_APPS[0];
+
+    $('recTitle').textContent = rec ? '기록 수정' : '기록 추가';
+    $('fDate').value = form.date;
+    $('fAmount').value = form.amount ? fmt(form.amount) : '';
+    $('fMemo').value = form.memo;
+    $('fErr').hidden = true;
+    $('btnDelete').hidden = !rec;
+    $('btnSave').textContent = rec ? '저장' : '추가';
+
+    drawAppChips();
+    drawTypeButtons();
+    drawStatusButtons();
+    drawQuick();
+
+    show('ovRecord');
+  }
+
+  function drawAppChips(){
+    var chips = S.apps.slice();
+    if (form.app && chips.indexOf(form.app) < 0) chips.push(form.app);
+    var html = chips.map(function(a){
+      return '<button type="button" class="chip' + (!form.custom && form.app === a ? ' on' : '') + '" data-pick="' + esc(a) + '">' + esc(a) + '</button>';
+    }).join('');
+    html += '<button type="button" class="chip add' + (form.custom ? ' on' : '') + '" id="chipCustom">＋ 직접 입력</button>';
+    $('fAppChips').innerHTML = html;
+
+    var customInput = $('fAppCustom');
+    customInput.hidden = !form.custom;
+    if (form.custom) customInput.value = (S.apps.indexOf(form.app) < 0 ? form.app : '');
+  }
+
+  function drawTypeButtons(){
+    $('fType').innerHTML = TYPES.map(function(t){
+      return '<button type="button" data-type="' + esc(t.name) + '" class="' + (form.type === t.name ? 'on' : '') + '">' + esc(t.name) + '</button>';
+    }).join('');
+  }
+
+  function drawStatusButtons(){
+    $('fStatus').innerHTML = ['완료','예정'].map(function(s){
+      return '<button type="button" data-status="' + s + '" class="' + (form.status === s ? 'on' : '') + '">' + s + (s === '예정' ? ' (지급 전)' : ' (받음)') + '</button>';
+    }).join('');
+  }
+
+  function drawQuick(){
+    $('fQuick').innerHTML = QUICK.map(function(n){
+      return '<button type="button" class="chip quick" data-add="' + n + '">＋' + fmt(n) + '</button>';
+    }).join('') + '<button type="button" class="chip quick" data-add="0" id="quickClear">지우기</button>';
+  }
+
+  function setAmount(n){
+    form.amount = Math.max(0, Math.min(999999999, Math.round(n) || 0));
+    $('fAmount').value = form.amount ? fmt(form.amount) : '';
+  }
+
+  function showErr(msg){
+    var el = $('fErr');
+    el.textContent = msg;
+    el.hidden = false;
+  }
+
+  /* ── 확인 시트 ──────────────────────────── */
+  var confirmResolve = null;
+  function askConfirm(title, desc, okLabel){
+    $('cfTitle').textContent = title;
+    $('cfDesc').textContent = desc;
+    $('cfYes').textContent = okLabel || '확인';
+    show('ovConfirm');
+    return new Promise(function(resolve){ confirmResolve = resolve; });
+  }
+  $('cfYes').addEventListener('click', function(){
+    hide('ovConfirm');
+    if (confirmResolve) { confirmResolve(true); confirmResolve = null; }
+  });
+  $('cfNo').addEventListener('click', function(){
+    hide('ovConfirm');
+    if (confirmResolve) { confirmResolve(false); confirmResolve = null; }
+  });
+
+  /* ── 이벤트: 월 이동 ────────────────────── */
+  $('prevMonth').addEventListener('click', function(){ setMonth(ymAdd(V.ym, -1)); });
+  $('nextMonth').addEventListener('click', function(){ setMonth(ymAdd(V.ym, 1)); });
+  $('monthLabel').addEventListener('click', function(){
+    pickYear = Number(V.ym.slice(0, 4));
+    drawMonthPicker();
+    show('ovMonth');
+  });
+  $('mpPrev').addEventListener('click', function(){ pickYear--; drawMonthPicker(); });
+  $('mpNext').addEventListener('click', function(){ pickYear++; drawMonthPicker(); });
+  $('mpGrid').addEventListener('click', function(e){
+    var b = e.target.closest('[data-ym]');
+    if (!b) return;
+    hide('ovMonth');
+    setMonth(b.getAttribute('data-ym'));
+  });
+  $('mpToday').addEventListener('click', function(){
+    hide('ovMonth');
+    setMonth(todayStr().slice(0, 7));
+  });
+
+  /* ── 이벤트: 어플별 집계 ────────────────── */
+  $('appList').addEventListener('click', function(e){
+    var b = e.target.closest('.approw');
+    if (!b) return;
+    var name = b.getAttribute('data-app');
+    V.app = (V.app === name) ? null : name;
+    renderApps();
+    renderRecords();
+  });
+
+  $('appAddRow').addEventListener('click', function(e){
+    if (!e.target.closest('#chipAppAdd')) return;
+    $('fNewApp').value = '';
+    show('ovAppAdd');
+  });
+
+  $('btnAppAddSave').addEventListener('click', function(){
+    var name = $('fNewApp').value.trim();
+    if (!name) { $('fNewApp').focus(); return; }
+    if (S.apps.indexOf(name) < 0) {
+      S.apps.push(name);
+      save();
+    }
+    hide('ovAppAdd');
+    renderAppAdd();
+    toast('어플 목록에 "' + name + '"을(를) 담았어요');
+  });
+
+  /* ── 이벤트: 기록 내역 ──────────────────── */
+  $('recList').addEventListener('click', function(e){
+    var doneBtn = e.target.closest('[data-done]');
+    if (doneBtn) {
+      var id = doneBtn.getAttribute('data-done');
+      var rec = null;
+      S.records.forEach(function(r){ if (r.id === id) rec = r; });
+      if (!rec) return;
+      rec.status = '완료';
+      if (save()) {
+        renderAll();
+        toast(fmt(rec.amount) + '원 완료로 바꿨어요');
+      }
+      return;
+    }
+    var row = e.target.closest('.rec');
+    if (row) openRecord(row.getAttribute('data-id'));
+  });
+  $('recList').addEventListener('keydown', function(e){
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var row = e.target.closest('.rec');
+    if (row) { e.preventDefault(); openRecord(row.getAttribute('data-id')); }
+  });
+
+  $('filterBar').addEventListener('click', function(e){
+    if (e.target.closest('#clearFilter')) {
+      V.app = null;
+      renderApps();
+      renderRecords();
+    }
+  });
+
+  /* ── 이벤트: 월별 누적 ──────────────────── */
+  $('trendList').addEventListener('click', function(e){
+    var b = e.target.closest('[data-ym]');
+    if (!b) return;
+    setMonth(b.getAttribute('data-ym'));
+  });
+
+  $('trendSeg').addEventListener('click', function(e){
+    var b = e.target.closest('[data-range]');
+    if (!b) return;
+    V.range = b.getAttribute('data-range');
+    renderAll();
+  });
+
+  /* ── 이벤트: 기록 추가/수정 ─────────────── */
+  $('btnAdd').addEventListener('click', function(){ openRecord(null); });
+
+  $('fAppChips').addEventListener('click', function(e){
+    var pick = e.target.closest('[data-pick]');
+    if (pick) {
+      form.app = pick.getAttribute('data-pick');
+      form.custom = false;
+      drawAppChips();
+      return;
+    }
+    if (e.target.closest('#chipCustom')) {
+      form.custom = true;
+      drawAppChips();
+      setTimeout(function(){ $('fAppCustom').focus(); }, 60);
+    }
+  });
+
+  $('fType').addEventListener('click', function(e){
+    var b = e.target.closest('[data-type]');
+    if (!b) return;
+    form.type = b.getAttribute('data-type');
+    drawTypeButtons();
+  });
+
+  $('fStatus').addEventListener('click', function(e){
+    var b = e.target.closest('[data-status]');
+    if (!b) return;
+    form.status = b.getAttribute('data-status');
+    drawStatusButtons();
+  });
+
+  $('fAmount').addEventListener('input', function(e){
+    var digits = e.target.value.replace(/[^\d]/g, '').slice(0, 9);
+    form.amount = digits ? Number(digits) : 0;
+    e.target.value = form.amount ? fmt(form.amount) : '';
+  });
+
+  $('fQuick').addEventListener('click', function(e){
+    var b = e.target.closest('[data-add]');
+    if (!b) return;
+    var add = Number(b.getAttribute('data-add'));
+    if (add === 0 && b.id === 'quickClear') { setAmount(0); return; }
+    setAmount(form.amount + add);
+  });
+
+  $('btnSave').addEventListener('click', function(){
+    var date = $('fDate').value;
+    if (!validDate(date)) { showErr('날짜를 확인해 주세요.'); return; }
+    var appName = form.custom ? $('fAppCustom').value.trim() : form.app;
+    if (!appName) { showErr('어플을 골라 주세요. (직접 입력도 가능해요)'); return; }
+    var amount = Number(($('fAmount').value || '').replace(/[^\d]/g, ''));
+    if (!amount) { showErr('금액을 입력해 주세요.'); return; }
+    var memo = $('fMemo').value.trim();
+
+    var payload = normRecord({
+      id: form.id || null,
+      date: date,
+      app: appName,
+      type: form.type,
+      amount: amount,
+      status: form.status,
+      memo: memo,
+      created: null
+    });
+
+    if (form.id) {
+      var idx = -1;
+      S.records.forEach(function(r, i){ if (r.id === form.id) idx = i; });
+      if (idx >= 0) {
+        payload.created = S.records[idx].created;
+        S.records[idx] = payload;
+      }
+    } else {
+      S.records.push(payload);
+    }
+
+    if (S.apps.indexOf(appName) < 0) S.apps.push(appName);
+
+    if (!save()) return;
+    if (ymOf(payload.date) !== V.ym) V.ym = ymOf(payload.date);
+    hide('ovRecord');
+    renderAll();
+    toast(form.id ? '기록을 고쳤어요' : fmt(amount) + '원 기록을 담았어요');
+  });
+
+  $('btnDelete').addEventListener('click', function(){
+    if (!form.id) return;
+    var target = null;
+    S.records.forEach(function(r){ if (r.id === form.id) target = r; });
+    if (!target) return;
+    askConfirm('기록을 지울까요?', target.app + ' · ' + fmt(target.amount) + '원(' + target.date + ') 기록이 지워져요. 되돌릴 수 없어요.', '지우기').then(function(ok){
+      if (!ok) return;
+      S.records = S.records.filter(function(r){ return r.id !== form.id; });
+      save();
+      hide('ovRecord');
+      renderAll();
+      toast('기록을 지웠어요');
+    });
+  });
+
+  /* ── 이벤트: 더보기·백업 ────────────────── */
+  function renderSettingsInfo(){
+    var allDone = sumDone(S.records);
+    $('stCount').textContent = S.records.length + '건';
+    $('stApps').textContent = S.apps.length + '개';
+    $('stTotal').textContent = fmt(allDone) + '원';
+  }
+
+  $('btnSettings').addEventListener('click', function(){
+    renderSettingsInfo();
+    show('ovSettings');
+  });
+
+  function dumpJSON(){
+    return JSON.stringify({
+      app: 'apptech-tracker',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      apps: S.apps,
+      records: S.records
+    }, null, 2);
+  }
+
+  $('btnExport').addEventListener('click', function(){
+    try {
+      var text = dumpJSON();
+      var blob = new Blob([text], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'apptech-backup-' + todayStr() + '.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+      toast('백업 파일을 내려받았어요');
+    } catch (e) {
+      toast('내보내기에 실패했어요. 복사하기를 써보세요');
+    }
+  });
+
+  $('btnCopy').addEventListener('click', function(){
+    var text = dumpJSON();
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      toast(ok ? 'JSON을 복사했어요' : '복사가 안 됐어요. 내보내기를 써주세요');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ toast('JSON을 복사했어요'); }, fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  $('btnImport').addEventListener('click', function(){ $('fileImport').click(); });
+
+  $('fileImport').addEventListener('change', function(e){
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      var data = null;
+      try { data = JSON.parse(String(reader.result)); } catch (err) { data = null; }
+      if (!data || Object.prototype.toString.call(data.records) !== '[object Array]') {
+        toast('백업 파일을 읽지 못했어요');
+        e.target.value = '';
+        return;
+      }
+      var incoming = data.records.map(normRecord);
+      var apps = (Object.prototype.toString.call(data.apps) === '[object Array]') ? data.apps : [];
+      askConfirm('기록을 불러올까요?',
+        '파일에 든 기록 ' + incoming.length + '건으로 바꿔요. 지금 있는 기록 ' + S.records.length + '건은 이 파일 내용으로 대체돼요.',
+        '불러오기'
+      ).then(function(ok){
+        e.target.value = '';
+        if (!ok) return;
+        S.records = incoming;
+        S.apps = uniq(PRESET_APPS.concat(S.apps, apps, incoming.map(function(r){ return r.app; })));
+        save();
+        hide('ovSettings');
+        V.app = null;
+        renderAll();
+        toast('기록 ' + incoming.length + '건을 불러왔어요');
+      });
+    };
+    reader.readAsText(file);
+  });
+
+  /* ── 시작 ───────────────────────────────── */
+  renderAll();
+
+  // 첫 실행 안내 (시드가 방금 들어간 경우)
+  try {
+    if (!localStorage.getItem(KEY)) {
+      save();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
