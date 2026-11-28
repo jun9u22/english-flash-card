@@ -9,12 +9,22 @@
 </style>
 </head>
 <body>
-<iframe id="f" src="./index.html?embed=1"></iframe>
+<iframe id="f" src="./index.html?embed=1" scrolling="no"></iframe>
 <script>
   var p = new URLSearchParams(location.search);
   var h = parseInt(p.get('h') || '812', 10);
   if (!isFinite(h)) h = 812;
-  document.getElementById('f').style.height = Math.min(h, 985) + 'px';
+  var f = document.getElementById('f');
+  f.style.height = Math.min(h, 985) + 'px';
+  // 아이폰처럼 스크롤바 없이 보이도록 (테스트용)
+  f.addEventListener('load', function(){
+    try {
+      var d = f.contentDocument;
+      var s = d.createElement('style');
+      s.textContent = 'html{scrollbar-width:none}html::-webkit-scrollbar{width:0;height:0}';
+      d.head.appendChild(s);
+    } catch (e) {}
+  });
 </script>
 </body>
 </html>
