@@ -898,18 +898,32 @@
     show('ovRecord');
   }
 
+  // 칩/버튼은 다시 그리지 않고 선택 표시만 바꾼다 (누르는 중에 요소가 사라지지 않도록)
+  function markAppChips(){
+    var chips = $('fAppChips').querySelectorAll('[data-pick]');
+    for (var i = 0; i < chips.length; i++) {
+      var b = chips[i];
+      var on = !form.custom && b.getAttribute('data-pick') === form.app;
+      if (on) b.classList.add('on'); else b.classList.remove('on');
+    }
+    var add = $('chipCustom');
+    if (add) {
+      if (form.custom) add.classList.add('on'); else add.classList.remove('on');
+    }
+    var input = $('fAppCustom');
+    input.hidden = !form.custom;
+    input.value = form.custom ? (S.apps.indexOf(form.app) < 0 ? form.app : '') : '';
+  }
+
   function drawAppChips(){
     var chips = S.apps.slice();
     if (form.app && chips.indexOf(form.app) < 0) chips.push(form.app);
     var html = chips.map(function(a){
-      return '<button type="button" class="chip' + (!form.custom && form.app === a ? ' on' : '') + '" data-pick="' + esc(a) + '">' + esc(a) + '</button>';
+      return '<button type="button" class="chip" data-pick="' + esc(a) + '">' + esc(a) + '</button>';
     }).join('');
-    html += '<button type="button" class="chip add' + (form.custom ? ' on' : '') + '" id="chipCustom">＋ 직접 입력</button>';
+    html += '<button type="button" class="chip add" id="chipCustom">＋ 직접 입력</button>';
     $('fAppChips').innerHTML = html;
-
-    var customInput = $('fAppCustom');
-    customInput.hidden = !form.custom;
-    if (form.custom) customInput.value = (S.apps.indexOf(form.app) < 0 ? form.app : '');
+    markAppChips();
   }
 
   function drawTypeButtons(){
@@ -918,10 +932,26 @@
     }).join('');
   }
 
+  function markTypeButtons(){
+    var bs = $('fType').querySelectorAll('[data-type]');
+    for (var i = 0; i < bs.length; i++) {
+      var on = bs[i].getAttribute('data-type') === form.type;
+      if (on) bs[i].classList.add('on'); else bs[i].classList.remove('on');
+    }
+  }
+
   function drawStatusButtons(){
     $('fStatus').innerHTML = ['완료','예정'].map(function(s){
       return '<button type="button" data-status="' + s + '" class="' + (form.status === s ? 'on' : '') + '">' + s + (s === '예정' ? ' (지급 전)' : ' (받음)') + '</button>';
     }).join('');
+  }
+
+  function markStatusButtons(){
+    var bs = $('fStatus').querySelectorAll('[data-status]');
+    for (var i = 0; i < bs.length; i++) {
+      var on = bs[i].getAttribute('data-status') === form.status;
+      if (on) bs[i].classList.add('on'); else bs[i].classList.remove('on');
+    }
   }
 
   function drawQuick(){
@@ -1062,13 +1092,16 @@
     if (pick) {
       form.app = pick.getAttribute('data-pick');
       form.custom = false;
-      drawAppChips();
+      markAppChips();
       return;
     }
     if (e.target.closest('#chipCustom')) {
       form.custom = true;
-      drawAppChips();
-      setTimeout(function(){ $('fAppCustom').focus(); }, 60);
+      markAppChips();
+      setTimeout(function(){
+        var i = $('fAppCustom');
+        if (i && !i.hidden) i.focus();
+      }, 60);
     }
   });
 
@@ -1076,14 +1109,14 @@
     var b = e.target.closest('[data-type]');
     if (!b) return;
     form.type = b.getAttribute('data-type');
-    drawTypeButtons();
+    markTypeButtons();
   });
 
   $('fStatus').addEventListener('click', function(e){
     var b = e.target.closest('[data-status]');
     if (!b) return;
     form.status = b.getAttribute('data-status');
-    drawStatusButtons();
+    markStatusButtons();
   });
 
   $('fAmount').addEventListener('input', function(e){
