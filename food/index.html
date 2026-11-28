@@ -81,21 +81,21 @@
   .forecast{margin-top:7px;font-size:11.5px;color:var(--ink-3);font-weight:500;text-align:center;line-height:1.4}
 
   /* ── 캘린더 카드 ────────────────────────── */
-  .card{margin-top:11px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:13px 8px 11px}
+  .card{margin-top:11px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:13px 5px 11px}
   .cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 3px 9px}
   .tabs{display:flex;gap:5px;background:#f2f4f1;border-radius:11px;padding:3px}
   .tabs button{padding:6px 14px;border-radius:8px;font-size:13px;font-weight:700;color:var(--ink-2);letter-spacing:-.01em}
   .tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.07)}
   .today-btn{padding:6px 11px;border-radius:9px;font-size:12px;font-weight:700;color:var(--green);background:var(--green-soft)}
 
-  .week{display:grid;grid-template-columns:repeat(7,1fr);column-gap:2px;padding:0 0 4px}
+  .week{display:grid;grid-template-columns:repeat(7,1fr);column-gap:1px;padding:0 0 4px}
   .week span{text-align:center;font-size:10.5px;font-weight:700;color:var(--ink-3);letter-spacing:.02em}
   .week span:first-child{color:#c07a72}
   .week span:last-child{color:#7d95ad}
 
-  .grid{display:grid;grid-template-columns:repeat(7,1fr);column-gap:2px;row-gap:4px}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);column-gap:1px;row-gap:4px}
   .cell{
-    position:relative;min-height:55px;border-radius:9px;padding:3px 1px 4px;
+    position:relative;min-height:60px;border-radius:9px;padding:3px 0 4px;
     display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
     background:#fbfcfb;border:1px solid transparent;overflow:hidden;text-align:center;
   }
@@ -114,14 +114,22 @@
   .dn{font-size:10.5px;font-weight:700;color:var(--ink-3);line-height:1.1;font-variant-numeric:tabular-nums}
   .cell.today .dn{color:var(--green)}
   .cell.past .dn{color:var(--ink-2)}
-  .am{margin-top:2px;font-size:10px;font-weight:800;color:#33403a;letter-spacing:-.045em;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
-  .am.xs{font-size:8.5px;letter-spacing:-.055em}
-  .am.zero{color:#c8cfca;font-weight:700}
+  /* 그날 쓴 돈 — 진한 글씨, 정확한 원 단위 */
+  .am{margin-top:2px;font-size:10.5px;font-weight:800;color:#2b3733;letter-spacing:-.05em;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .am.xs{font-size:9px;letter-spacing:-.06em}
+  .am.zero{color:#c3cbc6;font-weight:700}
   .cell.over .am{color:var(--red)}
-  .cm{margin-top:1px;font-size:8px;font-weight:600;color:#9aa5a0;letter-spacing:-.045em;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
-  .cm.none{color:transparent}
-  .cell.today .cm{color:#6d8a7b}
-  .cell.over .cm{color:#b96a62}
+  /* 그날까지 누적 — 배지로 감싸 한눈에 */
+  .cm{
+    align-self:stretch;display:block;margin:3px 1px 0;padding:2px 0 1px;border-radius:5px;
+    background:#eaf1ec;color:#1c3b2c;
+    font-size:11.5px;font-weight:800;letter-spacing:-.05em;line-height:1.05;
+    white-space:nowrap;font-variant-numeric:tabular-nums;
+  }
+  .cm.xs{font-size:10px;letter-spacing:-.06em}
+  .cm.none{background:transparent;color:transparent}
+  .cell.today .cm{background:#dceee3;color:#1a5b3f}
+  .cell.over .cm{background:#f4d5d1;color:#8b2f27}
 
   .legend{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 4px 0;font-size:10.5px;color:var(--ink-3);font-weight:600}
   .legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:-1px}
@@ -129,6 +137,11 @@
   .legend i.b{background:var(--red-soft);border:1px solid #f0d3d0}
   .legend i.c{background:#f7f8f6;border:1px solid var(--line)}
   .legend .note{margin-left:auto;font-weight:600;color:#aab2ae}
+  .key-note{display:flex;align-items:center;flex-wrap:wrap;gap:5px 7px;margin-top:7px;padding:8px 9px;border-radius:10px;background:#f7f8f5;font-size:10.5px;color:#6b7772;font-weight:600;line-height:1.35}
+  .key-note .k{display:inline-block;border-radius:4px;padding:1px 5px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+  .key-note .k.day{background:#eceeeb;color:#2b3733}
+  .key-note .k.cum{background:#dceee3;color:#1a5b3f}
+  .key-note .sep{color:#c2c9c4}
   .month-sum{margin-top:9px;padding:8px 10px;border-radius:10px;background:#f7f8f5;font-size:11.5px;color:var(--ink-2);font-weight:600;display:flex;justify-content:space-between;gap:8px}
   .month-sum b{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
 
@@ -206,10 +219,11 @@
   }
   .toast.show{opacity:1;transform:translate(-50%,0)}
   @media (max-width:359px){
-    .cell{min-height:50px}
-    .am{font-size:9px}
-    .am.xs{font-size:7.5px}
-    .cm{font-size:7.5px}
+    .cell{min-height:56px}
+    .am{font-size:9.5px}
+    .am.xs{font-size:8px}
+    .cm{font-size:10px}
+    .cm.xs{font-size:9px}
   }
 </style>
 </head>
@@ -261,7 +275,11 @@
       <span><i class="a"></i>오늘</span>
       <span><i class="b"></i>예산 초과</span>
       <span><i class="c"></i>챌린지 밖</span>
-      <span class="note">작은 글씨 = 그날까지 누적</span>
+    </div>
+    <div class="key-note">
+      <span class="k day">-62,790</span><span>그날 쓴 돈</span>
+      <span class="sep">·</span>
+      <span class="k cum">200,760</span><span>그날까지 누적 합계</span>
     </div>
     <div class="month-sum" id="monthSum"></div>
   </section>
@@ -321,12 +339,6 @@
 
   /* ── 숫자 표기 ─────────────────────────── */
   function comma(n){ return Math.round(n).toLocaleString('ko-KR'); }
-  function manwon(n){ // 200760 -> 20.1만
-    var v = Math.abs(n) / 10000;
-    var t = (Math.round(v * 10) / 10).toFixed(1).replace(/\.0$/, '');
-    return (n < 0 ? '-' : '') + t + '만';
-  }
-  function compact(n){ return Math.abs(n) >= 10000 ? manwon(n) : comma(n); }
 
   /* ── 저장소 ───────────────────────────── */
   function clone(o){ return JSON.parse(JSON.stringify(o)); }
@@ -591,20 +603,17 @@
       if (c.inPeriod) {
         var spent = dayTotal(c.date);
         var am = document.createElement('span');
-        am.className = 'am';
-        if (spent > 0) {
-          am.textContent = spent >= 100000 ? '-' + manwon(spent) : '-' + comma(spent);
-        } else {
-          am.className = 'am zero';
-          am.textContent = '–';
-        }
+        var amText = spent > 0 ? '-' + comma(spent) : '–';
+        am.className = 'am' + (amText.length >= 8 ? ' xs' : '') + (spent > 0 ? '' : ' zero');
+        am.textContent = amText;
         btn.appendChild(am);
 
         var cum = document.createElement('span');
-        cum.className = 'cm';
         if (c.date <= TODAY) {
           var csum = cumulativeOn(c.date);
-          cum.textContent = '누적 ' + perCell(csum);
+          var cumText = comma(csum);
+          cum.className = 'cm' + (cumText.length >= 8 ? ' xs' : '');
+          cum.textContent = cumText;
           if (csum > data.budget) btn.classList.add('over');
         } else {
           cum.className = 'cm none';
@@ -635,10 +644,6 @@
       + '<b>' + comma(spentMonth) + '원</b>';
   }
 
-  function perCell(n){
-    var s = manwon(n); // 20.1만
-    return s;
-  }
   function monthInPeriodCount(m){
     var n = 0;
     var total = parseInt(viewMonth.split('-')[1], 10);
