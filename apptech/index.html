@@ -713,7 +713,7 @@
       var amt = o.done > 0
         ? '<span class="ar-amt">' + esc(fmt(o.done)) + '<em>원</em></span>'
         : '<span class="ar-amt soon">' + esc(fmt(o.soon)) + '<em>원</em></span>';
-      var sub = '<span>' + o.n + '건</span>' + (o.done > 0 && o.soon > 0 ? '<span class="soon">예정 ' + esc(fmt(o.soon)) + '원</span>' : '');
+      var sub = '<span>' + o.n + '건</span>' + (o.soon > 0 ? '<span class="soon">예정 ' + esc(fmt(o.soon)) + '원</span>' : '');
       return '<button class="approw' + (V.app === row.name ? ' on' : '') + '" data-app="' + esc(row.name) + '" aria-pressed="' + (V.app === row.name) + '">'
         + '<div class="ar-top"><span class="ar-name">' + esc(row.name) + '</span>' + amt + '</div>'
         + '<div class="track"><i class="td" style="width:' + w1.toFixed(2) + '%"></i>'
