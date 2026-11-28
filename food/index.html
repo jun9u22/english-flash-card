@@ -100,12 +100,12 @@
     background:#fbfcfb;border:1px solid transparent;overflow:hidden;text-align:center;
   }
   .cell.empty{background:transparent;border:0;pointer-events:none}
-  .cell.out{background:transparent;border:0;pointer-events:none}
-  .cell.out .dn{color:#cfd5d1}
+  .cell.out{background:transparent;border:0;min-height:31px;pointer-events:none}
+  .cell.out .dn{color:#d3d9d5}
   .cell.in{cursor:pointer}
   .cell.in:active{background:#eef1ed}
-  .cell.past{background:#fbfcfb}
-  .cell.future{background:#f7f8f6}
+  .cell.in.past{background:#fbfcfb}
+  .cell.in.future{background:#f7f8f6}
   .cell.today{border-color:var(--green);background:#fff;box-shadow:0 0 0 2px rgba(47,125,91,.12)}
   .cell.over{background:var(--red-soft)}
   .cell.over .dn{color:#a4443c}
@@ -591,7 +591,7 @@
         var spent = dayTotal(c.date);
         var am = document.createElement('span');
         am.className = 'am' + (spent > 0 ? (String(comma(spent)).length + 1 >= 8 ? ' xs' : '') : ' zero');
-        am.textContent = spent > 0 ? '-' + comma(spent) : '·';
+        am.textContent = spent > 0 ? '-' + comma(spent) : '–';
         btn.appendChild(am);
 
         var cum = document.createElement('span');
