@@ -190,14 +190,15 @@
   /* ── 하단 고정 버튼 ─────────────────────── */
   .fabbar{
     position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;pointer-events:none;
-    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
-    background:linear-gradient(to top,rgba(242,246,245,.99) 58%,rgba(242,246,245,.82) 84%,rgba(242,246,245,0));
+    padding:0 12px calc(12px + env(safe-area-inset-bottom));
+    background:linear-gradient(to top,rgba(242,246,245,.94) 26%,rgba(242,246,245,0));
   }
+  .fabwrap{width:100%;max-width:480px;display:flex;justify-content:flex-end}
   .fab{
-    pointer-events:auto;width:100%;max-width:456px;height:50px;border-radius:15px;
+    pointer-events:auto;height:52px;padding:0 20px;border-radius:16px;
     background:linear-gradient(135deg,#12a97f,#0a7459);color:#fff;font-size:15px;font-weight:800;letter-spacing:-.01em;
-    display:flex;align-items:center;justify-content:center;gap:6px;
-    box-shadow:0 8px 20px rgba(10,116,89,.28);
+    display:flex;align-items:center;justify-content:center;gap:5px;
+    box-shadow:0 8px 22px rgba(10,116,89,.32);
   }
   .fab:active{transform:translateY(1px)}
 
@@ -344,7 +345,9 @@
 </div>
 
 <div class="fabbar">
-  <button class="fab" id="btnAdd">＋ 기록 추가</button>
+  <div class="fabwrap">
+    <button class="fab" id="btnAdd">＋ 기록 추가</button>
+  </div>
 </div>
 
 <!-- 기록 추가/수정 -->
