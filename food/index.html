@@ -277,9 +277,7 @@
       <span><i class="c"></i>챌린지 밖</span>
     </div>
     <div class="key-note">
-      <span class="k day">-62,790</span><span>그날 쓴 돈</span>
-      <span class="sep">·</span>
-      <span class="k cum">200,760</span><span>그날까지 누적 합계</span>
+      <span class="k cum" id="keyCum">0</span><span>오늘까지 누적금액</span>
     </div>
     <div class="month-sum" id="monthSum"></div>
   </section>
@@ -441,7 +439,8 @@
     forecast: document.getElementById('forecast'),
     tabs: document.getElementById('monthTabs'),
     grid: document.getElementById('grid'),
-    monthSum: document.getElementById('monthSum')
+    monthSum: document.getElementById('monthSum'),
+    keyCum: document.getElementById('keyCum')
   };
 
   function renderDashboard(){
@@ -472,6 +471,7 @@
     el.budget.textContent = comma(data.budget);
     el.spent.textContent = comma(spent);
     el.rest.innerHTML = rest + '<small>일</small>';
+    if (el.keyCum) el.keyCum.textContent = comma(cumulativeOn(TODAY));
 
     // 하루 권장
     var perDay = rest > 0 ? Math.floor(left / rest) : 0;
@@ -712,16 +712,15 @@
     var date = openDate;
     var d = parseYmd(date);
     var items = expensesOn(date);
-    var daySum = dayTotal(date);
-    var cum = cumulativeOn(date);
-    var over = cum > data.budget;
+    var cumToday = cumulativeOn(TODAY);
+    var over = cumToday > data.budget;
 
     var head = document.createElement('div');
     head.className = 'sheet-head';
     head.innerHTML =
       '<div>'
       + '<h2>' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일<em>' + WEEKDAY[d.getDay()] + '요일</em></h2>'
-      + '<p class="sheet-sub">당일 <b>' + comma(daySum) + '원</b> · 누적 <b class="' + (over ? 'up' : '') + '">' + comma(cum) + '원</b>'
+      + '<p class="sheet-sub">오늘까지 누적금액 <b class="' + (over ? 'up' : '') + '">' + comma(cumToday) + '원</b>'
       + (over ? ' <span class="up">(예산 초과)</span>' : '') + '</p>'
       + '</div>'
       + '<button class="close" type="button">닫기</button>';
