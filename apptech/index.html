@@ -63,6 +63,15 @@
   .icon-btn{width:36px;height:36px;flex:0 0 36px;border-radius:12px;background:#fff;box-shadow:var(--sh);display:flex;align-items:center;justify-content:center;color:var(--ink-2)}
   .icon-btn:active{background:#eef3f1}
 
+  /* ── 탭(기록 주인) ─────────────────────── */
+  .who{display:flex;gap:4px;margin-top:11px;background:#e6edea;border-radius:14px;padding:4px}
+  .who-tab{
+    flex:1;min-width:0;height:38px;border-radius:11px;font-size:14px;font-weight:800;letter-spacing:-.01em;
+    color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .who-tab.on{background:#fff;color:var(--teal-d);box-shadow:0 1px 3px rgba(16,36,32,.13)}
+  .who-tab:active{color:var(--teal-d)}
+
   /* ── 월 요약 히어로 ─────────────────────── */
   .hero{
     position:relative;overflow:hidden;margin-top:10px;border-radius:20px;padding:13px 15px 12px;color:#fff;
@@ -295,6 +304,11 @@
     </button>
   </header>
 
+  <div class="who" id="whoTabs" role="tablist" aria-label="기록 탭">
+    <button class="who-tab on" data-tab="jungsuk" role="tab" aria-selected="true">내 기록</button>
+    <button class="who-tab" data-tab="haeppi" role="tab" aria-selected="false">해삐</button>
+  </div>
+
   <section class="hero" aria-label="월별 요약">
     <div class="monthnav">
       <button class="mnav-btn" id="prevMonth" aria-label="이전 달">‹</button>
@@ -417,7 +431,7 @@
 <div class="overlay" id="ovSettings" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-label="더보기">
     <div class="sheet-head">
-      <h3>더보기</h3>
+      <h3 id="stTitle">더보기</h3>
       <button class="x" data-close="ovSettings">닫기</button>
     </div>
     <div class="sheet-body">
@@ -439,7 +453,7 @@
         <span>기록 불러오기<small>백업한 JSON 파일로 되돌리기</small></span>
       </button>
       <input type="file" id="fileImport" accept="application/json,.json" hidden>
-      <p class="hint">기록은 이 브라우저(이 기기)에만 저장돼요. 앱을 지우거나 브라우저 저장 공간을 비우면 기록도 지워지니, 가끔 백업해 두세요. 불러오기는 지금 기록을 백업 파일 내용으로 바꿔요.</p>
+      <p class="hint">기록은 이 브라우저(이 기기)에만 저장돼요. 앱을 지우거나 브라우저 저장 공간을 비우면 기록도 지워지니, 가끔 백업해 두세요. 내보내기는 두 탭 기록을 함께 담고, 불러오기는 파일에 든 탭 기록을 그대로 되돌려요(예전 백업 파일은 지금 보고 있는 탭에 들어가요).</p>
     </div>
     <div class="sheet-foot">
       <button class="btn primary" data-close="ovSettings">닫기</button>
@@ -485,7 +499,6 @@
   'use strict';
 
   /* ── 기본값 ─────────────────────────────── */
-  var KEY = 'jungsuk.apptechTracker.v1';
   var PRESET_APPS = ['서베이링크','패널나우','헤이폴','네이버페이 포인트','애드포스트','기프티콘/이벤트'];
   var TYPES = [
     { name:'현금 환급', cls:'t-cash' },
@@ -495,12 +508,22 @@
   var TYPE_NAMES = TYPES.map(function(t){ return t.name; });
   var QUICK = [1000, 5000, 10000];
 
+  /* ── 탭(기록 주인) ──────────────────────── */
+  // 탭마다 저장 키가 따로 있어 서로의 기록을 건드리지 않는다.
+  var TAB_ORDER = ['jungsuk', 'haeppi'];
+  var TABS = {
+    jungsuk: { label:'내 기록', key:'jungsuk.apptechTracker.v1' },
+    haeppi:  { label:'해삐', key:'jungsuk.apptechTracker.haeppi.v1' }
+  };
+
   // 최초 1회만 넣는 시작 기록 (이후 사용자가 지워도 되살아나지 않음)
   var SEED = [
     { date:'2026-11-13', app:'서베이링크', type:'현금 환급', amount:6000, status:'완료', memo:'첫 계좌 환급' },
     { date:'2026-11-28', app:'네이버페이 포인트', type:'포인트 적립', amount:150, status:'완료', memo:'포토 리뷰 적립' },
     { date:'2026-11-28', app:'애드포스트', type:'포인트 적립', amount:50000, status:'예정', memo:'Npay 머니 전환 신청 (12/12 지급예정)' }
   ];
+  // 해삐 탭은 빈 상태로 시작한다
+  var SEED_BY_TAB = { jungsuk: SEED, haeppi: [] };
 
   /* ── 도우미 ─────────────────────────────── */
   function $(id){ return document.getElementById(id); }
@@ -560,12 +583,13 @@
     };
   }
 
-  function seedState(){
+  function seedState(tabId){
     var now = Date.now();
+    var list = SEED_BY_TAB[tabId] || [];
     return {
       seeded: true,
       apps: PRESET_APPS.slice(),
-      records: SEED.map(function(s, i){
+      records: list.map(function(s, i){
         var rec = {};
         for (var k in s) { if (Object.prototype.hasOwnProperty.call(s, k)) rec[k] = s[k]; }
         rec.id = 'seed' + i;
@@ -575,9 +599,10 @@
     };
   }
 
-  function loadState(){
+  function loadState(tabId){
+    var key = TABS[tabId].key;
     var raw = null;
-    try { raw = localStorage.getItem(KEY); } catch (e) { raw = null; }
+    try { raw = localStorage.getItem(key); } catch (e) { raw = null; }
     if (raw) {
       try {
         var p = JSON.parse(raw);
@@ -590,23 +615,30 @@
           };
         }
       } catch (e) {
-        try { localStorage.setItem(KEY + '.broken.' + Date.now(), raw); } catch (e2) {}
+        try { localStorage.setItem(key + '.broken.' + Date.now(), raw); } catch (e2) {}
       }
     }
-    return seedState();
+    return seedState(tabId);
   }
 
-  var S = loadState();
-  var V = { ym: todayStr().slice(0, 7), app: null, range: 'year' };
+  // 탭별 상태 (탭을 바꾸면 S가 그 탭의 상태를 가리킨다)
+  var ST = { jungsuk: loadState('jungsuk'), haeppi: loadState('haeppi') };
+  var V = { tab: 'jungsuk', ym: todayStr().slice(0, 7), app: null, range: 'year' };
+  var S = ST[V.tab];
 
-  function save(){
+  function writeTab(tabId){
     try {
-      localStorage.setItem(KEY, JSON.stringify(S));
+      localStorage.setItem(TABS[tabId].key, JSON.stringify(ST[tabId]));
       return true;
     } catch (e) {
-      toast('저장 공간이 부족해 저장하지 못했어요');
       return false;
     }
+  }
+
+  function save(){
+    if (writeTab(V.tab)) return true;
+    toast('저장 공간이 부족해 저장하지 못했어요');
+    return false;
   }
 
   /* ── 토스트 ─────────────────────────────── */
@@ -993,6 +1025,32 @@
     if (confirmResolve) { confirmResolve(false); confirmResolve = null; }
   });
 
+  /* ── 탭 전환 ─────────────────────────────── */
+  function markTabs(){
+    var bs = $('whoTabs').querySelectorAll('[data-tab]');
+    for (var i = 0; i < bs.length; i++) {
+      var on = bs[i].getAttribute('data-tab') === V.tab;
+      if (on) bs[i].classList.add('on'); else bs[i].classList.remove('on');
+      bs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+  }
+
+  function setTab(tabId){
+    if (!TABS[tabId] || tabId === V.tab) return;
+    V.tab = tabId;
+    if (!ST[tabId]) ST[tabId] = loadState(tabId);
+    S = ST[tabId];
+    V.app = null;
+    markTabs();
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  $('whoTabs').addEventListener('click', function(e){
+    var b = e.target.closest('[data-tab]');
+    if (b) setTab(b.getAttribute('data-tab'));
+  });
+
   /* ── 이벤트: 월 이동 ────────────────────── */
   $('prevMonth').addEventListener('click', function(){ setMonth(ymAdd(V.ym, -1)); });
   $('nextMonth').addEventListener('click', function(){ setMonth(ymAdd(V.ym, 1)); });
@@ -1195,6 +1253,7 @@
   /* ── 이벤트: 더보기·백업 ────────────────── */
   function renderSettingsInfo(){
     var allDone = sumDone(S.records);
+    $('stTitle').textContent = '더보기 · ' + TABS[V.tab].label;
     $('stCount').textContent = S.records.length + '건';
     $('stApps').textContent = S.apps.length + '개';
     $('stTotal').textContent = fmt(allDone) + '원';
@@ -1206,12 +1265,19 @@
   });
 
   function dumpJSON(){
+    var tabsOut = {};
+    TAB_ORDER.forEach(function(id){
+      tabsOut[id] = { label: TABS[id].label, apps: ST[id].apps, records: ST[id].records };
+    });
     return JSON.stringify({
       app: 'apptech-tracker',
-      version: 1,
+      version: 2,
       exportedAt: new Date().toISOString(),
-      apps: S.apps,
-      records: S.records
+      activeTab: V.tab,
+      // 보고 있는 탭은 예전 앱에서도 읽을 수 있도록 위에도 담아 둔다
+      apps: ST[V.tab].apps,
+      records: ST[V.tab].records,
+      tabs: tabsOut
     }, null, 2);
   }
 
@@ -1227,7 +1293,7 @@
       a.click();
       document.body.removeChild(a);
       setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
-      toast('백업 파일을 내려받았어요');
+      toast('두 탭 기록을 백업 파일로 내려받았어요');
     } catch (e) {
       toast('내보내기에 실패했어요. 복사하기를 써보세요');
     }
@@ -1256,6 +1322,17 @@
 
   $('btnImport').addEventListener('click', function(){ $('fileImport').click(); });
 
+  function applyIncoming(tabId, src, incoming){
+    var st = ST[tabId];
+    var apps = (src && Object.prototype.toString.call(src.apps) === '[object Array]') ? src.apps : [];
+    st.records = incoming;
+    st.apps = uniq(PRESET_APPS.concat(st.apps, apps, incoming.map(function(r){ return r.app; })));
+  }
+
+  function labelCounts(){
+    return TAB_ORDER.map(function(id){ return TABS[id].label + ' ' + ST[id].records.length + '건'; }).join(', ');
+  }
+
   $('fileImport').addEventListener('change', function(e){
     var file = e.target.files && e.target.files[0];
     if (!file) return;
@@ -1263,21 +1340,55 @@
     reader.onload = function(){
       var data = null;
       try { data = JSON.parse(String(reader.result)); } catch (err) { data = null; }
-      if (!data || Object.prototype.toString.call(data.records) !== '[object Array]') {
+      var hasTabs = !!(data && data.tabs && Object.prototype.toString.call(data.tabs) === '[object Object]');
+      var hasRecs = !!(data && Object.prototype.toString.call(data.records) === '[object Array]');
+      if (!hasTabs && !hasRecs) {
         toast('백업 파일을 읽지 못했어요');
         e.target.value = '';
         return;
       }
+
+      // 새 백업(두 탭) → 탭별로 그대로 되돌린다
+      if (hasTabs) {
+        var inc = {};
+        TAB_ORDER.forEach(function(id){
+          var t = data.tabs[id];
+          inc[id] = (t && Object.prototype.toString.call(t.records) === '[object Array]') ? t.records : null;
+        });
+        var parts = TAB_ORDER.map(function(id){
+          return TABS[id].label + ' ' + (inc[id] ? inc[id].length + '건' : '그대로');
+        }).join(', ');
+        askConfirm('두 탭 기록을 불러올까요?',
+          '파일 내용으로 바꿔요 — ' + parts + '. 지금 기록(' + labelCounts() + ')은 이 파일 내용으로 대체돼요.',
+          '불러오기'
+        ).then(function(ok){
+          e.target.value = '';
+          if (!ok) return;
+          var total = 0;
+          TAB_ORDER.forEach(function(id){
+            if (!inc[id]) return;
+            applyIncoming(id, data.tabs[id], inc[id].map(normRecord));
+            writeTab(id);
+            total += inc[id].length;
+          });
+          S = ST[V.tab];
+          V.app = null;
+          hide('ovSettings');
+          renderAll();
+          toast('기록 ' + total + '건을 불러왔어요');
+        });
+        return;
+      }
+
+      // 예전 백업(탭 구분 없음) → 지금 보고 있는 탭에 넣는다
       var incoming = data.records.map(normRecord);
-      var apps = (Object.prototype.toString.call(data.apps) === '[object Array]') ? data.apps : [];
       askConfirm('기록을 불러올까요?',
-        '파일에 든 기록 ' + incoming.length + '건으로 바꿔요. 지금 있는 기록 ' + S.records.length + '건은 이 파일 내용으로 대체돼요.',
+        '파일에 든 기록 ' + incoming.length + '건으로 \'' + TABS[V.tab].label + '\' 탭을 바꿔요. 지금 있는 기록 ' + S.records.length + '건은 이 파일 내용으로 대체돼요.',
         '불러오기'
       ).then(function(ok){
         e.target.value = '';
         if (!ok) return;
-        S.records = incoming;
-        S.apps = uniq(PRESET_APPS.concat(S.apps, apps, incoming.map(function(r){ return r.app; })));
+        applyIncoming(V.tab, data, incoming);
         save();
         hide('ovSettings');
         V.app = null;
@@ -1291,12 +1402,12 @@
   /* ── 시작 ───────────────────────────────── */
   renderAll();
 
-  // 첫 실행 안내 (시드가 방금 들어간 경우)
-  try {
-    if (!localStorage.getItem(KEY)) {
-      save();
-    }
-  } catch (e) {}
+  // 첫 실행이면 각 탭의 시작 상태를 저장해 둔다 (지운 기록이 되살아나지 않도록)
+  TAB_ORDER.forEach(function(id){
+    try {
+      if (!localStorage.getItem(TABS[id].key)) writeTab(id);
+    } catch (e) {}
+  });
 })();
 </script>
 </body>
