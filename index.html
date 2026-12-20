@@ -761,6 +761,116 @@
   }
   .toast.show{opacity:1;transform:translate(-50%,0)}
   .toast.warn{background:rgba(198,86,66,.96)}
+
+  /* ---------- 전화영어 (회화) ---------- */
+  #catBar button{font-size:12px;gap:3px;padding:8px 4px}
+  #catBar button small{font-size:10px}
+  .catbar button[data-cat="phone"].on{background:linear-gradient(135deg,#9AA8F7,#6C7BE8);box-shadow:0 5px 14px rgba(108,123,232,.28)}
+  .ph-hero{background:linear-gradient(135deg,#F4F6FF,#EEF0FE 55%,#FFF3EA);border:1px solid #DFE3FA;border-radius:22px;padding:14px 14px 12px;box-shadow:var(--shadow-sm)}
+  .ph-hero-top{display:flex;gap:11px;align-items:flex-start}
+  .ph-hero-ico{flex:0 0 auto;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#fff;border:1px solid #DDE2FB;font-size:21px}
+  .ph-hero h2{font-size:16.5px;font-weight:800;letter-spacing:-.4px}
+  .ph-hero p{font-size:11.8px;line-height:1.6;color:var(--ink-soft);margin-top:4px}
+  .ph-hero p b{color:#5361CE}
+  .ph-hero-tip{margin-top:9px;font-size:10.8px;font-weight:700;color:#6A6FB0;background:rgba(255,255,255,.75);border:1px solid #E1E4FB;border-radius:11px;padding:6px 9px;line-height:1.5}
+  .ph-sec-title{display:flex;align-items:center;justify-content:space-between;margin:15px 3px 7px;font-size:12.5px;font-weight:800;color:var(--ink-soft)}
+  .ph-sec-title span{font-size:10.5px;color:var(--muted);font-weight:800;background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+  .ph-topics{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .ph-topic{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:#fff;border:1.5px solid var(--line2);border-radius:18px;padding:10px 11px 9px;box-shadow:var(--shadow-sm);transition:.15s;min-width:0}
+  .ph-topic:active{transform:scale(.98)}
+  .ph-topic.on{border-color:transparent;background:linear-gradient(135deg,#F2F4FF,#E9ECFE);box-shadow:0 0 0 2px #B9C2F7,0 6px 14px rgba(108,123,232,.18)}
+  .ph-topic-ico{font-size:19px;line-height:1}
+  .ph-topic-body{display:flex;flex-direction:column;gap:2px;min-width:0;width:100%}
+  .ph-topic-body b{font-size:12.5px;font-weight:800;letter-spacing:-.3px;color:var(--ink)}
+  .ph-topic-body small{font-size:10.2px;color:var(--muted);line-height:1.4;font-weight:600;display:block}
+  .ph-topic-meta{align-self:flex-start;font-size:9.5px;font-weight:800;color:#5A66C9;background:#F3F5FF;border:1px solid #DEE2FB;border-radius:999px;padding:2px 7px}
+  .ph-topic.on .ph-topic-meta{background:#fff}
+  .ph-start{display:block;width:100%;margin-top:12px;padding:15px 12px;border-radius:18px;font-size:15px;font-weight:800;letter-spacing:-.3px;color:#fff;background:linear-gradient(135deg,#8E9CF5,#5F6FE0);box-shadow:0 10px 22px rgba(95,111,224,.3)}
+  .ph-start:active{transform:scale(.985)}
+  .ph-empty{background:var(--paper);border:1px dashed var(--line2);border-radius:18px;padding:22px 14px;text-align:center;font-size:12px;color:var(--muted);line-height:1.7}
+  .ph-hist{display:flex;flex-direction:column;gap:7px}
+  .ph-hitem{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);overflow:hidden}
+  .ph-hitem.open{border-color:#D9DDF8}
+  .ph-hhead{display:flex;align-items:center;gap:6px;width:100%;text-align:left;padding:10px 11px;flex-wrap:wrap}
+  .ph-htopic{font-size:12.5px;font-weight:800;color:var(--ink);min-width:0}
+  .ph-hmeta{font-size:10.2px;font-weight:700;color:var(--muted);margin-left:auto}
+  .ph-harrow{font-size:12px;color:#B7A79B;margin-left:2px}
+  .ph-hbody{padding:2px 11px 12px;border-top:1px dashed var(--line)}
+  .ph-hacts{display:flex;gap:6px;margin:9px 0 4px}
+  .ph-mini{flex:0 0 auto;padding:6px 9px;border-radius:10px;background:#fff;border:1.5px solid var(--line2);color:var(--ink-soft);font-size:10.8px;font-weight:800;letter-spacing:-.2px;line-height:1.2;white-space:nowrap}
+  .ph-mini:active{transform:scale(.96)}
+  .ph-mini.on{background:#EEF0FE;border-color:#B9C2F7;color:#4C5AC6}
+  .ph-mini.done{background:#EAF9F3;border-color:#BFE8DA;color:#2F8568}
+  .ph-mini.danger{color:#C2593F;border-color:#F6D3CC;background:#FFF8F6}
+  .ph-mini.big{flex:1 1 auto;padding:9px 10px;font-size:12px;border-radius:12px;background:linear-gradient(135deg,#8E9CF5,#5F6FE0);border-color:transparent;color:#fff;box-shadow:0 5px 12px rgba(95,111,224,.24)}
+  .ph-mini.big.on{background:var(--ink);border-color:transparent;color:#fff}
+  .ph-callhead{background:#fff;border:1px solid var(--line);border-radius:20px;padding:11px 12px 10px;box-shadow:var(--shadow-sm)}
+  .ph-calltop{display:flex;align-items:center;gap:8px}
+  .ph-live{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:#D0563C}
+  .ph-live .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#E4704F;animation:shRecPulse 1s infinite}
+  .ph-timer{font-size:17px;font-weight:800;letter-spacing:-.3px;font-variant-numeric:tabular-nums;color:var(--ink)}
+  .ph-end{margin-left:auto;padding:7px 11px;border-radius:999px;background:#FFF1EC;border:1.5px solid #F6CDBF;color:#C2593F;font-size:11.5px;font-weight:800}
+  .ph-end:active{transform:scale(.96)}
+  .ph-callsub{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+  .ph-topicname{font-size:13.5px;font-weight:800;letter-spacing:-.3px;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ph-turn{flex:0 0 auto;font-size:10.5px;font-weight:800;color:#5A66C9;background:#F3F5FF;border:1px solid #DEE2FB;border-radius:999px;padding:2px 8px;white-space:nowrap}
+  .ph-tools{display:flex;align-items:center;gap:5px;margin-top:9px;flex-wrap:wrap}
+  .ph-rates{display:flex;gap:2px;background:#FFF9F2;border:1.5px solid var(--line2);border-radius:11px;padding:3px}
+  .ph-rates button{padding:4px 7px;border-radius:8px;font-size:10.5px;font-weight:800;color:var(--muted)}
+  .ph-rates button.on{background:var(--ink);color:#fff}
+  .ph-tool{padding:6px 9px;border-radius:999px;background:#fff;border:1.5px solid var(--line2);font-size:10.8px;font-weight:800;color:var(--muted)}
+  .ph-tool.on{background:#F3F5FF;border-color:#C7CEF8;color:#4C5AC6}
+  .ph-hints{margin-top:9px;background:#FFF9F2;border:1px solid var(--line);border-radius:15px;padding:9px 10px}
+  .ph-hints[hidden]{display:none}
+  .ph-hints-title{font-size:10.8px;font-weight:800;color:#8A6A45;margin-bottom:6px}
+  .ph-hint-row{display:flex;gap:6px;align-items:flex-start;padding:6px 0;border-top:1px dashed var(--line)}
+  .ph-hint-row:first-of-type{border-top:none;padding-top:0}
+  .ph-hint-txt{flex:1 1 auto;min-width:0}
+  .ph-hint-btns{display:flex;gap:4px;flex:0 0 auto}
+  .ph-en{font-size:13px;font-weight:700;line-height:1.45;color:#332A22;overflow-wrap:anywhere;word-break:keep-all}
+  .ph-ko{font-size:11.3px;color:var(--muted);line-height:1.45;margin-top:2px;overflow-wrap:anywhere}
+  .ph-log{display:flex;flex-direction:column;gap:10px;margin-top:11px}
+  .ph-row{display:flex;flex-direction:column;max-width:92%}
+  .ph-row.ai{align-self:flex-start;align-items:flex-start}
+  .ph-row.me{align-self:flex-end;align-items:flex-end}
+  .ph-who{font-size:9.8px;font-weight:800;color:var(--muted);margin:0 4px 3px}
+  .ph-bubble{padding:10px 12px;border-radius:17px;box-shadow:var(--shadow-sm)}
+  .ph-bubble.ai{background:#fff;border:1px solid var(--line);border-top-left-radius:5px}
+  .ph-bubble.me{background:linear-gradient(135deg,#FFF1E9,#FFE7DB);border:1px solid #F8D3C4;border-top-right-radius:5px}
+  .ph-bubble .ph-en{font-size:13.5px}
+  .ph-acts{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+  .ph-fb{align-self:stretch;background:#F5F7FF;border:1px solid #DFE3FA;border-radius:16px;padding:10px 11px}
+  .ph-fb-top{font-size:11.5px;font-weight:800;color:#3F4BA8;line-height:1.5}
+  .ph-sug{margin-top:8px;background:#fff;border:1px solid #E1E4FB;border-radius:12px;padding:8px 9px}
+  .ph-sug-tag{display:inline-block;font-size:9.5px;font-weight:800;color:#5A66C9;background:#F3F5FF;border:1px solid #DEE2FB;border-radius:999px;padding:1px 7px;margin-bottom:4px}
+  .ph-tip{margin-top:7px;font-size:10.8px;font-weight:600;color:var(--muted);line-height:1.55}
+  .ph-typing{align-self:flex-start;font-size:10.5px;font-weight:700;color:var(--muted);padding:6px 10px;background:#fff;border:1px dashed var(--line2);border-radius:14px}
+  .ph-inputbox{position:sticky;bottom:4px;z-index:5;margin-top:12px;background:rgba(255,253,250,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:0 -4px 18px rgba(180,140,110,.12)}
+  .ph-status{min-height:14px;font-size:10.5px;font-weight:800;color:#5A66C9;margin-bottom:5px;line-height:1.4}
+  .ph-status:empty{display:none}
+  .ph-microw{display:flex;gap:6px}
+  .ph-mic{flex:1 1 auto;padding:14px 10px;border-radius:15px;font-size:14.5px;font-weight:800;letter-spacing:-.3px;color:#fff;background:linear-gradient(135deg,#FF9C86,#F2765C);box-shadow:0 8px 18px rgba(242,118,92,.28)}
+  .ph-mic:active{transform:scale(.98)}
+  .ph-mic.on{background:linear-gradient(135deg,#E4704F,#C94E30);animation:pulse 1.1s infinite}
+  .ph-recbtn{flex:0 0 auto;padding:0 12px;border-radius:15px;background:#FFF8F6;border:1.5px solid #F6D3CC;color:#B4573C;font-size:11.5px;font-weight:800;white-space:nowrap}
+  .ph-recbtn.on{background:#FFEDE7;border-color:#E9A98F;color:#A3482D}
+  .ph-livetxt{margin-top:6px;font-size:12px;font-weight:700;color:#4C5AC6;background:#F3F5FF;border:1px solid #DEE2FB;border-radius:11px;padding:5px 9px;line-height:1.45;min-height:18px}
+  .ph-livetxt[hidden]{display:none}
+  .ph-pendrec{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:10.8px;font-weight:800;color:#B4573C;background:#FFF6F2;border:1px solid #F7D5C8;border-radius:11px;padding:5px 8px;flex-wrap:wrap}
+  .ph-pendrec[hidden]{display:none}
+  .ph-takenote{margin-top:6px;font-size:10.5px;font-weight:600;color:var(--muted);line-height:1.5}
+  .ph-takenote[hidden]{display:none}
+  .ph-textrow{display:flex;gap:6px;margin-top:7px}
+  .ph-textrow input{flex:1 1 auto;min-height:42px;padding:9px 11px;font-size:13px;border-radius:13px}
+  .ph-send{flex:0 0 auto;padding:0 14px;border-radius:13px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:800}
+  .ph-send:active{transform:scale(.96)}
+  .ph-hrow{display:flex;gap:6px;margin-top:9px;align-items:flex-start}
+  .ph-hrow.me{justify-content:flex-end}
+  .ph-hwho{flex:0 0 auto;font-size:12px;padding-top:3px}
+  .ph-hbub{max-width:86%;padding:8px 10px;border-radius:14px;border:1px solid var(--line);background:#fff}
+  .ph-hbub.me{background:#FFF5EF;border-color:#F8D9CC}
+  .ph-hbub .ph-en{font-size:12.3px}
+  .ph-sug-inline{font-size:10.8px;font-weight:700;color:#5A66C9;margin-top:3px;line-height:1.45}
 </style>
 </head>
 <body>
@@ -774,6 +884,7 @@
       <button class="on" data-action="cat" data-cat="word" role="tab">단어카드 <small id="catWordN">0</small></button>
       <button data-action="cat" data-cat="speech" role="tab">스피치 <small id="catSpeechN">0</small></button>
       <button data-action="cat" data-cat="shadow" role="tab">쉐도잉 <small id="catShadowN">0</small></button>
+      <button data-action="cat" data-cat="phone" role="tab">📞 전화영어 <small id="catPhoneN">0</small></button>
     </div>
     <div class="stats" id="statsBox">
       <div class="stat due"><b id="statDue">0</b><span>오늘 복습</span></div>
@@ -858,6 +969,66 @@
             <button class="btn mint" data-action="sh-save">이 영상 저장하기</button>
             <button class="btn ghost" data-action="sh-add-toggle">닫기</button>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ①-3 전화영어 (회화) -->
+    <section class="view" id="view-phone">
+      <div id="phHome">
+        <div class="ph-hero">
+          <div class="ph-hero-top">
+            <span class="ph-hero-ico">📞</span>
+            <div>
+              <h2>전화영어 회화</h2>
+              <p>주제를 고르고 <b>📞 통화 시작</b>을 누르면 상대방이 먼저 영어로 말을 걸어요. <b>🎤 말하기</b>로 영어로 대답하면 내 실제 목소리도 같이 녹음돼요.</p>
+            </div>
+          </div>
+          <div class="ph-hero-tip">🎧 상대방 영어는 고음질 원어민 음성으로 자동 재생 · 한국어 해석과 핵심 표현 힌트는 통화 중 언제든 켜고 끌 수 있어요. 대화에서 나온 좋은 문장은 <b>+ 단어카드에 저장</b>으로 바로 담아 둘 수 있어요.</div>
+        </div>
+        <div class="ph-sec-title"><b>상황·주제 고르기</b><span id="phPickInfo">1 / 8</span></div>
+        <div class="ph-topics" id="phTopics"></div>
+        <button class="ph-start" id="phStartBtn" data-action="ph-start">📞 통화 시작</button>
+        <div class="ph-sec-title"><b>통화 기록</b><span id="phHistInfo">0건</span></div>
+        <div class="ph-hist" id="phHistory"></div>
+      </div>
+
+      <div id="phCall" hidden>
+        <div class="ph-callhead">
+          <div class="ph-calltop">
+            <span class="ph-live"><span class="dot"></span>통화 중</span>
+            <span class="ph-timer" id="phTimer">0:00</span>
+            <button class="ph-end" data-action="ph-end">📕 통화 끝내기</button>
+          </div>
+          <div class="ph-callsub">
+            <span class="ph-topicname" id="phTopicName">📞 전화영어</span>
+            <span class="ph-turn" id="phTurnInfo">1 / 5</span>
+          </div>
+          <div class="ph-tools">
+            <div class="ph-rates" id="phRates" role="group" aria-label="재생 속도">
+              <button data-action="ph-rate" data-rate="0.8">0.8x</button>
+              <button data-action="ph-rate" data-rate="1">1.0x</button>
+              <button data-action="ph-rate" data-rate="1.2">1.2x</button>
+            </div>
+            <button class="ph-tool" id="phKoBtn" data-action="ph-toggle-ko">한국어 해석 ON</button>
+            <button class="ph-tool" id="phHintBtn" data-action="ph-toggle-hint">💡 핵심 표현 ON</button>
+          </div>
+        </div>
+        <div class="ph-hints" id="phHints" hidden></div>
+        <div class="ph-log" id="phLog"></div>
+        <div class="ph-inputbox">
+          <div class="ph-status" id="phStatus"></div>
+          <div class="ph-microw">
+            <button class="ph-mic" id="phMicBtn" data-action="ph-mic">🎤 말하기</button>
+            <button class="ph-recbtn" id="phRecOnlyBtn" data-action="ph-rec-only">● 녹음만</button>
+          </div>
+          <div class="ph-livetxt" id="phLive" hidden></div>
+          <div class="ph-pendrec" id="phPendingRec" hidden></div>
+          <div class="ph-textrow">
+            <input type="text" id="phText" placeholder="영어로 직접 입력해서 전송" autocomplete="off" autocapitalize="sentences" enterkeyhint="send">
+            <button class="ph-send" data-action="ph-send">전송</button>
+          </div>
+          <div class="ph-takenote" id="phTakeNote" hidden></div>
         </div>
       </div>
     </section>
@@ -1168,6 +1339,8 @@
     calYear: null,
     calMonth: null,
     calSel: null,
+    /* 전화영어 */
+    phone: false,
     /* 쉐도잉 */
     shadow: false,
     shSeries: 'all',
@@ -1602,12 +1775,15 @@
     if(sEl) sEl.textContent = activeIn('speech').length;
     $all('[data-action="cat"]').forEach(function(b){
       if(b.dataset.cat === 'shadow') b.classList.toggle('on', !!ui.shadow);
-      else b.classList.toggle('on', !ui.shadow && b.dataset.cat === ui.cat);
+      else if(b.dataset.cat === 'phone') b.classList.toggle('on', !!ui.phone);
+      else b.classList.toggle('on', !ui.shadow && !ui.phone && b.dataset.cat === ui.cat);
     });
     var shN = document.getElementById('catShadowN');
     if(shN && shadow) shN.textContent = shadow.lessons.length;
+    var phN = document.getElementById('catPhoneN');
+    if(phN && phoneData) phN.textContent = phoneData.history.length;
     var sb = document.getElementById('statsBox');
-    if(sb) sb.hidden = !!ui.shadow;
+    if(sb) sb.hidden = !!ui.shadow || !!ui.phone;
     var dl = intervalLabel(state.settings.defaultInterval);
     $('#addDefaultCycle').textContent = dl;
     $('#defaultCycleChip').innerHTML = dl + '<span class="caret"></span>';
@@ -2291,21 +2467,26 @@
 
   /* ---------- 화면 전환 ---------- */
   function viewIdFor(tab){
-    return (tab === 'study' && ui.shadow) ? 'view-shadow' : 'view-' + tab;
+    if(tab === 'study' && ui.shadow) return 'view-shadow';
+    if(tab === 'study' && ui.phone) return 'view-phone';
+    return 'view-' + tab;
   }
 
   function switchTab(tab){
     ui.tab = tab;
     ui.delAsk = null;
     var vid = viewIdFor(tab);
+    if(ui.phone && vid !== 'view-phone') phHaltAudio();
     if(vid !== 'view-shadow' && shPlayer && shPlayer.pauseVideo && ui.shPlaying){
       try{ shPlayer.pauseVideo(); }catch(e){}
     }
     $all('.view').forEach(function(v){ v.classList.toggle('active', v.id === vid); });
     if(tab === 'study' && ui.shadow) shRender(true);
+    if(tab === 'study' && ui.phone) phRender();
     $all('.tabbar button').forEach(function(b){ b.classList.toggle('on', b.dataset.tab === tab); });
     var cb = document.getElementById('catBar');
     if(cb) cb.hidden = (tab === 'calendar');
+    if(tab === 'study'){ var sbx = document.getElementById('statsBox'); if(sbx) sbx.hidden = !!(ui.shadow || ui.phone); }
     if(tab !== 'study' && seq.on) seqPause(true);
     if(tab !== 'study') stopTTS();
     $('#main').scrollTop = 0;
@@ -2334,6 +2515,8 @@
   function setCategory(cat){
     if(cat === 'shadow'){
       if(ui.shadow) return;
+      if(ui.phone) phHaltAudio();
+      ui.phone = false;
       ui.shadow = true;
       if(seq.on) seqPause(true);
       stopTTS();
@@ -2341,8 +2524,20 @@
       switchTab('study');
       return;
     }
+    if(cat === 'phone'){
+      if(ui.phone) return;
+      ui.shadow = false;
+      ui.phone = true;
+      if(seq.on) seqPause(true);
+      stopTTS();
+      renderStats();
+      switchTab('study');
+      return;
+    }
     if(cat !== 'word' && cat !== 'speech') return;
-    if(!ui.shadow && ui.cat === cat) return;
+    if(!ui.shadow && !ui.phone && ui.cat === cat) return;
+    if(ui.phone) phHaltAudio();
+    ui.phone = false;
     ui.shadow = false;
     ui.cat = cat;
     ui.delAsk = null;
@@ -4816,6 +5011,1513 @@
     toast('영상을 추가했어요 · ' + lines.length + '문장');
   }
 
+  /* ---------- 전화영어 (회화) ---------- */
+  var PHONE_KEY = 'jungsuk.phoneEnglish.v1';
+  var PH_AUDIO_BUDGET = 900000;
+
+  var PH_TOPICS = [
+    {
+      id: 'smalltalk', icon: '☀️', title: '일상 스몰토크',
+      desc: '오늘 기분·주말 계획·날씨, 가벼운 안부 나누기',
+      turns: [
+        {
+          ai: "Hi there! It's so nice to talk with you. How are you doing today?",
+          ko: '안녕하세요! 이렇게 이야기 나눌 수 있어서 정말 좋네요. 오늘 기분은 어떠세요?',
+          hints: [
+            { en: "I'm doing great, thanks. How about you?", ko: '아주 좋아요, 고마워요. 당신은요?' },
+            { en: "I'm a little tired, but I'm doing okay.", ko: '조금 피곤하지만 괜찮아요.' }
+          ],
+          keys: ['good', 'great', 'fine', 'okay', 'tired', 'happy', 'well', 'not bad', 'so-so', 'busy'],
+          suggest: { en: "I'm doing pretty well, thank you. How are you?", ko: '꽤 괜찮아요, 고마워요. 당신은요?' },
+          feedback: "'How are you?'에는 'I'm good', 'I'm doing great'처럼 가볍게 답하면 자연스러워요."
+        },
+        {
+          ai: "I'm doing well, thanks! By the way, do you have any plans for this weekend?",
+          ko: '저도 잘 지내고 있어요, 고마워요! 그런데 이번 주말에 뭐 할 계획 있으세요?',
+          hints: [
+            { en: "I'm going to spend time with my family at home.", ko: '집에서 가족과 시간을 보낼 거예요.' },
+            { en: 'Nothing special yet. I just want to relax.', ko: '아직 특별한 건 없어요. 그냥 쉬고 싶어요.' }
+          ],
+          keys: ['family', 'home', 'rest', 'relax', 'plan', 'nothing', 'weekend', 'kids', 'children', 'stay', 'shopping', 'park'],
+          suggest: { en: "I'm going to stay home and relax with my family.", ko: '집에서 가족과 쉬면서 보낼 거예요.' },
+          feedback: "주말 계획은 'I'm going to + 동사원형' 또는 'I'm planning to + 동사원형'으로 말하면 자연스러워요."
+        },
+        {
+          ai: "That sounds nice. What's the weather like where you are today?",
+          ko: '좋네요. 오늘 계신 곳 날씨는 어때요?',
+          hints: [
+            { en: "It's cold and windy today.", ko: '오늘은 춥고 바람이 불어요.' },
+            { en: "It's sunny but a little chilly.", ko: '맑은데 조금 쌀쌀해요.' }
+          ],
+          keys: ['cold', 'warm', 'sunny', 'rain', 'snow', 'windy', 'cloudy', 'hot', 'chilly', 'weather', 'nice'],
+          suggest: { en: "It's cold and windy, so I'm staying inside today.", ko: '오늘은 춥고 바람이 불어서 집에 있을 거예요.' },
+          feedback: "날씨는 'It's + 형용사'로 시작하고, 'so'로 이어서 오늘 하는 일을 덧붙이면 대화가 풍부해져요."
+        },
+        {
+          ai: 'Oh, really? Do you prefer winter or summer?',
+          ko: '아, 그래요? 겨울이 좋으세요, 아니면 여름이 좋으세요?',
+          hints: [
+            { en: 'I prefer winter because I love snow.', ko: '눈을 좋아해서 겨울이 더 좋아요.' },
+            { en: 'I like summer better because I can go to the beach.', ko: '바다에 갈 수 있어서 여름이 더 좋아요.' }
+          ],
+          keys: ['winter', 'summer', 'spring', 'fall', 'autumn', 'prefer', 'like', 'love', 'snow', 'beach'],
+          suggest: { en: 'I prefer winter because I love cozy nights at home.', ko: '집에서 아늑하게 보내는 밤을 좋아해서 겨울이 더 좋아요.' },
+          feedback: "선호를 말할 때는 'I prefer A' 또는 'I like A better because ~'처럼 이유를 함께 말해 보세요."
+        },
+        {
+          ai: "I see! Well, it was really nice talking with you today. What are you going to do now?",
+          ko: '그렇군요! 오늘 이렇게 얘기 나눠서 정말 좋았어요. 지금은 뭐 하실 거예요?',
+          hints: [
+            { en: "I'm going to make some coffee and relax.", ko: '커피 한 잔 타서 쉴 거예요.' },
+            { en: 'I need to clean up and get some rest.', ko: '좀 정리하고 쉬어야 해요.' }
+          ],
+          keys: ['coffee', 'rest', 'sleep', 'clean', 'work', 'cook', 'lunch', 'dinner', 'relax', 'study'],
+          suggest: { en: "I'm going to make some coffee and relax. Have a great day!", ko: '커피 한 잔 타서 쉴 거예요. 좋은 하루 보내세요!' },
+          feedback: "통화를 마무리할 때는 'It was nice talking with you'나 'Have a great day'를 덧붙이면 자연스러워요."
+        }
+      ],
+      closing: { en: 'It was great talking with you! Have a wonderful day. Bye!', ko: '이야기 나눠서 정말 좋았어요! 멋진 하루 보내세요. 안녕!' }
+    },
+    {
+      id: 'cafe', icon: '☕', title: '카페·쇼핑 주문',
+      desc: '음료 주문부터 사이즈·포장·결제까지',
+      turns: [
+        {
+          ai: 'Hi! Welcome to Sunny Cafe. What can I get for you today?',
+          ko: '안녕하세요! 써니 카페에 오신 것을 환영해요. 오늘 뭐 드릴까요?',
+          hints: [
+            { en: "I'd like a hot latte, please.", ko: '따뜻한 라떼 한 잔 주세요.' },
+            { en: 'Can I get an iced americano?', ko: '아이스 아메리카노 한 잔 주실 수 있나요?' }
+          ],
+          keys: ['coffee', 'latte', 'americano', 'tea', 'juice', 'cappuccino', 'iced', 'hot', 'drink', 'mocha'],
+          suggest: { en: "I'd like an iced latte, please.", ko: '아이스 라떼 한 잔 주세요.' },
+          feedback: "주문할 때는 'I'd like ~, please'나 'Can I get ~?'를 쓰면 가장 자연스러워요."
+        },
+        {
+          ai: 'Sure! What size would you like? We have small, medium, and large.',
+          ko: '네! 어떤 사이즈로 드릴까요? 스몰, 미디엄, 라지가 있어요.',
+          hints: [
+            { en: 'Medium, please.', ko: '미디엄으로 주세요.' },
+            { en: "I'll take a large one.", ko: '라지로 할게요.' }
+          ],
+          keys: ['small', 'medium', 'large', 'regular', 'tall', 'grande', 'size'],
+          suggest: { en: "I'll take a medium one, please.", ko: '미디엄으로 주세요.' },
+          feedback: "사이즈는 'a medium one, please'처럼 'one'을 붙이면 자연스러워요."
+        },
+        {
+          ai: 'Got it. Would you like it for here or to go?',
+          ko: '알겠어요. 드시고 가실 건가요, 포장해 가실 건가요?',
+          hints: [
+            { en: 'For here, please.', ko: '여기서 마실게요.' },
+            { en: 'To go, please.', ko: '포장해 주세요.' }
+          ],
+          keys: ['here', 'to go', 'takeout', 'take out', 'away', 'pack'],
+          suggest: { en: 'To go, please.', ko: '포장해 주세요.' },
+          feedback: "미국식 카페에서는 'For here or to go?'를 자주 물어요. 'To go, please'면 포장이에요."
+        },
+        {
+          ai: 'No problem. Would you like anything to eat with that? Our croissants are fresh.',
+          ko: '좋아요. 같이 드실 것도 필요하세요? 크루아상이 갓 나왔어요.',
+          hints: [
+            { en: 'No, thank you. Just the coffee.', ko: '아니요, 괜찮아요. 커피만 주세요.' },
+            { en: "Yes, I'd like one croissant, please.", ko: '네, 크루아상 하나 주세요.' }
+          ],
+          keys: ['croissant', 'cake', 'muffin', 'sandwich', 'cookie', 'bread', 'no', 'nothing', 'just', 'yes', 'one'],
+          suggest: { en: "Yes, I'd like one croissant, please.", ko: '네, 크루아상 하나 주세요.' },
+          feedback: "추가 주문을 거절할 때는 'No, thank you. Just the coffee'처럼 짧게 말해도 충분해요."
+        },
+        {
+          ai: 'Great. Your total is seven dollars and fifty cents. How would you like to pay?',
+          ko: '좋아요. 총 7달러 50센트예요. 어떻게 결제하시겠어요?',
+          hints: [
+            { en: "I'll pay by card.", ko: '카드로 결제할게요.' },
+            { en: 'Can I pay with cash?', ko: '현금으로 내도 될까요?' }
+          ],
+          keys: ['card', 'cash', 'phone', 'apple pay', 'credit', 'debit', 'pay'],
+          suggest: { en: "I'll pay by card, please.", ko: '카드로 결제할게요.' },
+          feedback: "결제 수단은 'I'll pay by card'처럼 'by + 수단'으로 말해요."
+        }
+      ],
+      closing: { en: "Here's your receipt. Your drink will be ready in a minute. Have a good one!", ko: '영수증 여기 있어요. 음료는 금방 준비해 드릴게요. 좋은 하루 보내세요!' }
+    },
+    {
+      id: 'baby', icon: '🍼', title: '육아·소아과/병원',
+      desc: '아이 증상 말하고 진료 질문하기',
+      turns: [
+        {
+          ai: "Hello! I'm Dr. Kim. What brings you and your little one in today?",
+          ko: '안녕하세요! 김 선생님입니다. 오늘은 어떤 일로 오셨나요?',
+          hints: [
+            { en: 'My baby has a fever and a runny nose.', ko: '아기가 열이 나고 콧물이 나요.' },
+            { en: 'She has been coughing since last night.', ko: '어젯밤부터 기침을 해요.' }
+          ],
+          keys: ['fever', 'cough', 'cold', 'runny nose', 'sick', 'rash', 'vomit', 'diarrhea', 'tired', 'cry'],
+          suggest: { en: 'My baby has had a fever since last night.', ko: '아기가 어젯밤부터 열이 나요.' },
+          feedback: "증상을 말할 때는 'has a fever', 'has been coughing'처럼 'have + 증상'을 쓰면 돼요."
+        },
+        {
+          ai: "I'm sorry to hear that. How high was the fever, and how long has it lasted?",
+          ko: '안됐네요. 열은 얼마나 높았고, 얼마나 오래 계속됐나요?',
+          hints: [
+            { en: 'It was about 38.5 degrees for two days.', ko: '이틀 동안 38.5도 정도였어요.' },
+            { en: 'It started yesterday evening.', ko: '어제 저녁에 시작됐어요.' }
+          ],
+          keys: ['degrees', 'degree', 'day', 'days', 'night', 'yesterday', 'morning', 'high', 'since', 'hour'],
+          suggest: { en: 'It was around 38.5 degrees and it started yesterday evening.', ko: '38.5도 정도였고 어제 저녁부터였어요.' },
+          feedback: "체온은 '38.5 degrees'처럼 말하고, 기간은 'for two days', 'since yesterday'로 구분해요."
+        },
+        {
+          ai: 'Okay, thank you. Is your child eating and drinking normally?',
+          ko: '알겠습니다. 아이가 평소처럼 잘 먹고 마시나요?',
+          hints: [
+            { en: "Not really. She doesn't want to eat much.", ko: '별로요. 많이 먹으려고 하지 않아요.' },
+            { en: "She drinks milk, but she doesn't eat much.", ko: '우유는 마시지만 많이 안 먹어요.' }
+          ],
+          keys: ['eat', 'eating', 'drink', 'drinking', 'milk', 'not really', 'yes', 'no', 'little', 'water', 'appetite'],
+          suggest: { en: "She drinks milk, but she doesn't eat much.", ko: '우유는 마시지만 많이 안 먹어요.' },
+          feedback: "'Not really'는 '그렇지 않아요'를 부드럽게 말하는 표현이에요. 뒤에 이유를 덧붙여 보세요."
+        },
+        {
+          ai: 'I see. Let me take a look at her. Could you put her on the table, please?',
+          ko: '그렇군요. 아이를 한번 살펴볼게요. 진찰대 위에 올려 주시겠어요?',
+          hints: [
+            { en: 'Sure, no problem.', ko: '네, 물론이죠.' },
+            { en: "Okay. She's a little shy.", ko: '네. 아이가 조금 낯가려요.' }
+          ],
+          keys: ['sure', 'okay', 'yes', 'no problem', 'shy', 'nervous', 'here', 'alright'],
+          suggest: { en: "Sure, no problem. She's a little shy today.", ko: '네, 물론이죠. 오늘은 조금 낯가려요.' },
+          feedback: "'Sure, no problem'처럼 가볍게 응하면 원어민이 쓰는 자연스러운 반응이 돼요."
+        },
+        {
+          ai: "Don't worry. It looks like a common cold. I'll give you some medicine. Do you have any questions?",
+          ko: '걱정 마세요. 감기 같아요. 약을 처방해 드릴게요. 궁금한 점 있으세요?',
+          hints: [
+            { en: 'How many times a day should I give her the medicine?', ko: '약은 하루에 몇 번 먹여야 하나요?' },
+            { en: 'How long will it take for her to get better?', ko: '아이가 나으려면 얼마나 걸릴까요?' }
+          ],
+          keys: ['how', 'medicine', 'times', 'day', 'long', 'when', 'dose', 'give', 'better', 'question'],
+          suggest: { en: 'How many times a day should I give her the medicine?', ko: '약은 하루에 몇 번 먹여야 하나요?' },
+          feedback: "질문할 때는 'How many times a day ~?'나 'How long ~?'처럼 의문사를 앞에 두고 시작해요."
+        }
+      ],
+      closing: { en: "Give her the medicine twice a day after meals. If the fever doesn't go down in two days, please come back. Feel better soon!", ko: '약은 하루 두 번 식후에 먹여 주세요. 이틀 뒤에도 열이 내리지 않으면 다시 와 주세요. 빨리 나아요!' }
+    },
+    {
+      id: 'travel', icon: '✈️', title: '여행·공항',
+      desc: '체크인·짐 부치기·탑승구 묻기',
+      turns: [
+        {
+          ai: 'Good morning! Welcome to the check-in counter. May I see your passport, please?',
+          ko: '좋은 아침입니다! 체크인 카운터에 오신 것을 환영해요. 여권 좀 보여 주시겠어요?',
+          hints: [
+            { en: 'Sure, here you are.', ko: '네, 여기 있어요.' },
+            { en: "Here's my passport and ticket.", ko: '여권과 티켓 여기 있어요.' }
+          ],
+          keys: ['here', 'passport', 'sure', 'yes', 'ticket', 'of course'],
+          suggest: { en: "Sure, here's my passport and ticket.", ko: '네, 여기 제 여권과 티켓이에요.' },
+          feedback: "'Here you are'는 뭔가 건넬 때 쓰는 가장 자연스러운 표현이에요."
+        },
+        {
+          ai: 'Thank you. Where are you flying to today?',
+          ko: '감사합니다. 오늘 어디로 가세요?',
+          hints: [
+            { en: "I'm flying to Busan.", ko: '부산으로 가요.' },
+            { en: "I'm going to Jeju Island.", ko: '제주도에 가요.' }
+          ],
+          keys: ['to', 'flying', 'going', 'fly', 'travel', 'trip', 'busan', 'seoul', 'jeju', 'japan', 'america'],
+          suggest: { en: "I'm flying to Jeju Island.", ko: '제주도로 가요.' },
+          feedback: "'I'm flying to + 도시'는 공항에서 목적지를 말할 때 아주 자연스러워요."
+        },
+        {
+          ai: 'Could I see your bag? Would you like to check it in?',
+          ko: '가방 좀 볼 수 있을까요? 짐을 부치시겠어요?',
+          hints: [
+            { en: "Yes, I'd like to check this one in.", ko: '네, 이 가방을 부치고 싶어요.' },
+            { en: "No, I'll take this as a carry-on.", ko: '아니요, 이건 기내에 들고 갈게요.' }
+          ],
+          keys: ['yes', 'check', 'carry-on', 'carry', 'no', 'one', 'bag', 'suitcase', 'this'],
+          suggest: { en: "Yes, I'd like to check this suitcase in.", ko: '네, 이 여행 가방을 부치고 싶어요.' },
+          feedback: "짐을 부칠 때는 'check in' 또는 'check ~ in', 기내 반입은 'carry-on'이라고 해요."
+        },
+        {
+          ai: 'All set. Here is your boarding pass. Your gate is 24, and boarding starts at 10:30.',
+          ko: '다 됐습니다. 탑승권 여기 있어요. 탑승구는 24번이고 10시 30분부터 탑승해요.',
+          hints: [
+            { en: 'Excuse me, where is gate 24?', ko: '실례합니다, 24번 탑승구가 어디예요?' },
+            { en: 'Thank you. How long does it take to get there?', ko: '고마워요. 거기까지 얼마나 걸려요?' }
+          ],
+          keys: ['where', 'gate', 'how', 'far', 'long', 'time', 'thank', 'thanks', 'excuse'],
+          suggest: { en: 'Excuse me, where is gate 24?', ko: '실례합니다, 24번 탑승구가 어디예요?' },
+          feedback: "공항에서는 'Excuse me, where is ~?'로 길을 묻는 게 가장 안전해요."
+        },
+        {
+          ai: "It's about a five-minute walk from here. Is there anything else I can help you with?",
+          ko: '여기서 걸어서 5분쯤 걸려요. 더 도와드릴 일 있을까요?',
+          hints: [
+            { en: "No, that's all. Thank you so much.", ko: '아니요, 그거면 돼요. 정말 고마워요.' },
+            { en: 'Where can I get some water?', ko: '물은 어디서 받을 수 있어요?' }
+          ],
+          keys: ['no', "that's all", 'nothing', 'water', 'yes', 'thank', 'where'],
+          suggest: { en: "No, that's all. Thank you for your help.", ko: '아니요, 그거면 돼요. 도와주셔서 감사해요.' },
+          feedback: "대화를 끝낼 때 'That's all, thank you'라고 하면 깔끔하게 마무리돼요."
+        }
+      ],
+      closing: { en: "You're welcome. Have a safe flight and enjoy your trip!", ko: '천만에요. 안전한 여행 되시고 즐거운 시간 보내세요!' }
+    },
+    {
+      id: 'day', icon: '🌙', title: '오늘 하루 돌아보기',
+      desc: '오늘 한 일과 기분, 밤 계획 나누기',
+      turns: [
+        {
+          ai: "Hi! I'd love to hear about your day. What did you do this morning?",
+          ko: '안녕하세요! 오늘 하루 이야기 듣고 싶어요. 오늘 아침에 뭐 하셨어요?',
+          hints: [
+            { en: 'I had breakfast and took care of my kids.', ko: '아침 먹고 아이들을 돌봤어요.' },
+            { en: 'I woke up early and cleaned the house.', ko: '일찍 일어나서 집을 청소했어요.' }
+          ],
+          keys: ['breakfast', 'woke', 'kids', 'children', 'cleaned', 'cooked', 'work', 'morning', 'baby', 'fed'],
+          suggest: { en: 'I had breakfast and took care of my kids.', ko: '아침을 먹고 아이들을 돌봤어요.' },
+          feedback: "오늘 한 일은 과거형('had', 'took', 'cleaned')으로 말하는 게 포인트예요."
+        },
+        {
+          ai: 'That sounds busy! What was the best part of your day?',
+          ko: '바쁘셨겠어요! 오늘 하루 중 가장 좋았던 순간은 뭐였어요?',
+          hints: [
+            { en: 'The best part was having lunch with my family.', ko: '가족과 점심을 먹은 게 제일 좋았어요.' },
+            { en: 'I enjoyed a quiet cup of coffee in the afternoon.', ko: '오후에 조용히 커피 한 잔 마신 게 좋았어요.' }
+          ],
+          keys: ['best', 'part', 'lunch', 'family', 'coffee', 'happy', 'good', 'enjoyed', 'moment', 'nap'],
+          suggest: { en: 'The best part was relaxing with my family in the evening.', ko: '저녁에 가족과 편하게 보낸 시간이 제일 좋았어요.' },
+          feedback: "'The best part was ~'는 오늘 하루를 돌아볼 때 쓰기 좋은 문장 틀이에요."
+        },
+        {
+          ai: 'That sounds lovely. Was there anything difficult today?',
+          ko: '참 좋았겠어요. 오늘 힘들었던 건 있었어요?',
+          hints: [
+            { en: "Yes, I was really tired because I didn't sleep well.", ko: '네, 잠을 잘 못 자서 정말 피곤했어요.' },
+            { en: 'Not really. It was a pretty good day.', ko: '별로요. 꽤 좋은 하루였어요.' }
+          ],
+          keys: ['tired', 'sleep', 'hard', 'difficult', 'no', 'not really', 'busy', 'stress', 'baby', 'cry'],
+          suggest: { en: "I was really tired because I didn't sleep well last night.", ko: '어젯밤에 잠을 잘 못 자서 정말 피곤했어요.' },
+          feedback: "힘들었던 일은 'I was tired because ~'처럼 이유를 함께 말하면 대화가 자연스럽게 이어져요."
+        },
+        {
+          ai: 'I understand. How are you feeling now?',
+          ko: '그러셨군요. 지금 기분은 어떠세요?',
+          hints: [
+            { en: 'I feel much better now.', ko: '지금은 훨씬 나아졌어요.' },
+            { en: "I'm still a bit tired, but I feel good.", ko: '아직 좀 피곤하지만 기분은 좋아요.' }
+          ],
+          keys: ['better', 'good', 'tired', 'fine', 'okay', 'happy', 'relaxed', 'sleepy', 'great'],
+          suggest: { en: "I'm still a bit tired, but I feel much better now.", ko: '아직 좀 피곤하지만 지금은 훨씬 나아졌어요.' },
+          feedback: "기분을 말할 때는 'I feel + 형용사'를 쓰면 간단하고 자연스러워요."
+        },
+        {
+          ai: "I'm glad to hear that. What are you going to do for yourself tonight?",
+          ko: '다행이에요. 오늘 밤은 나를 위해 뭐 하실 거예요?',
+          hints: [
+            { en: "I'm going to take a warm shower and go to bed early.", ko: '따뜻하게 샤워하고 일찍 잘 거예요.' },
+            { en: 'I want to watch a movie and relax.', ko: '영화 보면서 쉬고 싶어요.' }
+          ],
+          keys: ['shower', 'sleep', 'bed', 'movie', 'read', 'relax', 'rest', 'early', 'book', 'bath'],
+          suggest: { en: "I'm going to take a warm shower and go to bed early.", ko: '따뜻하게 샤워하고 일찍 잘 거예요.' },
+          feedback: "'for myself'는 '나를 위해'라는 뜻이에요. 'I'm going to ~'로 계획을 말해 보세요."
+        }
+      ],
+      closing: { en: 'That sounds like a great plan. Rest well tonight. Good night!', ko: '좋은 계획이네요. 오늘 밤 푹 쉬세요. 안녕히 주무세요!' }
+    },
+    {
+      id: 'business', icon: '💼', title: '비즈니스·전화 응대',
+      desc: '전화로 용건 말하고 메시지 남기기',
+      turns: [
+        {
+          ai: 'Good afternoon. Thank you for calling Hanbit Company. How may I help you?',
+          ko: '안녕하세요. 한빛 회사에 전화 주셔서 감사합니다. 무엇을 도와드릴까요?',
+          hints: [
+            { en: "I'd like to speak to Mr. Lee, please.", ko: '이 선생님과 통화하고 싶어요.' },
+            { en: "I'm calling about a delivery.", ko: '배송 건 때문에 전화드렸어요.' }
+          ],
+          keys: ['speak', 'talk', 'calling', 'call', 'about', 'mr', 'ms', 'manager', 'appointment', 'delivery'],
+          suggest: { en: "Hello, I'm calling about my order. Could I speak to Mr. Lee, please?", ko: '안녕하세요, 제 주문 건 때문에 전화드렸어요. 이 선생님과 통화할 수 있을까요?' },
+          feedback: "전화 용건은 'I'm calling about ~'으로 시작하면 바로 상황을 설명할 수 있어요."
+        },
+        {
+          ai: 'May I ask who is calling?',
+          ko: '어느 분께서 전화 주셨는지 여쭤봐도 될까요?',
+          hints: [
+            { en: 'This is Jisoo Kim.', ko: '김지수라고 합니다.' },
+            { en: 'This is Anna speaking.', ko: '안나라고 합니다.' }
+          ],
+          keys: ['this is', 'speaking', 'my name', 'name', "i'm", 'called'],
+          suggest: { en: 'This is Anna Kim speaking.', ko: '안나 김이라고 합니다.' },
+          feedback: "영어 전화에서는 'This is + 이름' 또는 'This is + 이름 speaking'으로 자신을 밝혀요."
+        },
+        {
+          ai: 'Thank you. Mr. Lee is on another line right now. Would you like to hold or leave a message?',
+          ko: '감사합니다. 이 선생님은 지금 다른 통화 중이세요. 잠시 기다리시겠어요, 아니면 메시지를 남기시겠어요?',
+          hints: [
+            { en: 'I can hold. Thank you.', ko: '기다릴게요. 고마워요.' },
+            { en: "I'd like to leave a message.", ko: '메시지를 남기고 싶어요.' }
+          ],
+          keys: ['hold', 'wait', 'message', 'leave', 'callback', 'call back', 'later'],
+          suggest: { en: "I'd like to leave a message, please.", ko: '메시지를 남기고 싶어요.' },
+          feedback: "'hold'는 전화를 끊지 않고 기다리는 거예요. 'Could you hold for a moment?'처럼 요청할 수도 있어요."
+        },
+        {
+          ai: 'Certainly. What message would you like me to give him?',
+          ko: '물론입니다. 어떤 내용을 전해 드릴까요?',
+          hints: [
+            { en: 'Could you tell him to call me back at 555-0132?', ko: '555-0132로 다시 전화해 달라고 전해 주시겠어요?' },
+            { en: 'Please ask him to call me back this afternoon.', ko: '오늘 오후에 다시 전화해 달라고 전해 주세요.' }
+          ],
+          keys: ['call', 'back', 'tell', 'ask', 'afternoon', 'today', 'number', 'please'],
+          suggest: { en: 'Could you ask him to call me back this afternoon?', ko: '오늘 오후에 다시 전화해 달라고 전해 주시겠어요?' },
+          feedback: "'Could you ask him to + 동사원형?'은 전화 메시지를 부탁할 때 아주 유용해요."
+        },
+        {
+          ai: "Sure, I'll pass that along. Is there anything else?",
+          ko: '네, 전해 드릴게요. 더 필요한 건 없으세요?',
+          hints: [
+            { en: "No, that's all. Thank you for your help.", ko: '아니요, 그거면 돼요. 도와주셔서 감사합니다.' },
+            { en: 'Yes, could you also email me the details?', ko: '네, 자세한 내용을 이메일로도 보내 주실 수 있나요?' }
+          ],
+          keys: ['no', "that's all", 'nothing', 'email', 'details', 'thank', 'yes'],
+          suggest: { en: "No, that's all. Thank you for your help. Have a nice day.", ko: '아니요, 그거면 됩니다. 도와주셔서 감사해요. 좋은 하루 보내세요.' },
+          feedback: "전화를 마칠 때는 'That's all, thank you'로 마무리하고, 필요하면 이메일 요청도 덧붙여요."
+        }
+      ],
+      closing: { en: 'Thank you for calling. Have a wonderful day. Goodbye!', ko: '전화 주셔서 감사합니다. 좋은 하루 보내세요. 안녕히 계세요!' }
+    },
+    {
+      id: 'food', icon: '🍽', title: '식당·배달 주문',
+      desc: '자리·인원 묻고 주문하고 요청하기',
+      turns: [
+        {
+          ai: 'Hello! Welcome to our restaurant. How many people are in your group?',
+          ko: '안녕하세요! 저희 식당에 오신 걸 환영합니다. 일행이 몇 분이세요?',
+          hints: [
+            { en: 'There are three of us.', ko: '셋이서 왔어요.' },
+            { en: 'A table for two, please.', ko: '두 명 자리 주세요.' }
+          ],
+          keys: ['two', 'three', 'four', 'people', 'table', 'us', 'group', 'family', 'one'],
+          suggest: { en: 'There are three of us.', ko: '셋이에요.' },
+          feedback: "인원을 말할 때는 'There are + 숫자 + of us' 또는 'A table for + 숫자, please'를 써요."
+        },
+        {
+          ai: 'Right this way. Here are your menus. Can I start you off with something to drink?',
+          ko: '이쪽으로 오세요. 메뉴 여기 있습니다. 마실 것부터 가져다드릴까요?',
+          hints: [
+            { en: 'Yes, two glasses of water, please.', ko: '네, 물 두 잔 주세요.' },
+            { en: 'Just water for now, thank you.', ko: '지금은 물만 주세요, 고마워요.' }
+          ],
+          keys: ['water', 'juice', 'soda', 'tea', 'coke', 'coffee', 'drink', 'nothing', 'yes'],
+          suggest: { en: "We'd like two glasses of water, please.", ko: '물 두 잔 주세요.' },
+          feedback: "'We'd like ~'는 식당에서 주문할 때 'I'd like'보다 더 자연스럽게 들려요."
+        },
+        {
+          ai: 'Are you ready to order, or do you need a few more minutes?',
+          ko: '주문하시겠어요, 아니면 조금 더 시간이 필요하세요?',
+          hints: [
+            { en: "I'm ready. I'll have the pasta, please.", ko: '준비됐어요. 파스타로 할게요.' },
+            { en: 'Could you give us a few more minutes?', ko: '몇 분만 더 주시겠어요?' }
+          ],
+          keys: ['ready', 'pasta', 'pizza', 'soup', 'salad', 'rice', 'order', 'minutes', 'wait'],
+          suggest: { en: "I'm ready. I'll have the pasta, please.", ko: '준비됐어요. 파스타로 주세요.' },
+          feedback: "음식을 고를 때는 'I'll have + 메뉴'가 가장 흔하고 자연스러운 표현이에요."
+        },
+        {
+          ai: 'Great choice. One of our dishes is a little spicy. Is that okay for you?',
+          ko: '좋은 선택이에요. 저희 요리 중 하나는 조금 매워요. 괜찮으세요?',
+          hints: [
+            { en: 'Yes, I like spicy food.', ko: '네, 매운 음식 좋아해요.' },
+            { en: 'Could you make it not spicy, please?', ko: '맵지 않게 해 주실 수 있나요?' }
+          ],
+          keys: ['yes', 'spicy', 'no', 'not', 'mild', 'okay', 'fine', 'like', 'make'],
+          suggest: { en: 'Could you make it not spicy, please?', ko: '맵지 않게 해 주실 수 있어요?' },
+          feedback: "'Could you make it not spicy?'는 맵기를 조절해 달라고 할 때 바로 쓸 수 있어요."
+        },
+        {
+          ai: 'Of course. Your food will be out soon. How is everything so far?',
+          ko: '물론이죠. 음식은 곧 나올 거예요. 지금까지 괜찮으세요?',
+          hints: [
+            { en: 'Everything is great, thank you.', ko: '다 좋아요, 고마워요.' },
+            { en: 'The food is delicious. Thank you.', ko: '음식이 정말 맛있어요. 감사합니다.' }
+          ],
+          keys: ['great', 'good', 'delicious', 'fine', 'nice', 'okay', 'thank', 'excellent'],
+          suggest: { en: 'Everything is great, thank you. The food is delicious.', ko: '다 좋아요, 고마워요. 음식이 정말 맛있어요.' },
+          feedback: "'How is everything?'에는 'Everything is great, thank you'가 가장 자연스러운 답이에요."
+        }
+      ],
+      closing: { en: "I'm glad to hear that. Please enjoy your meal!", ko: '다행이에요. 맛있게 드세요!' }
+    }
+  ];
+
+  var PH_FREE = {
+    id: 'free', icon: '💬', title: '자유 주제 연습', free: true,
+    desc: '아무 주제나 편하게 말해 보세요. 상대가 계속 질문을 이어 가요',
+    openers: [
+      { en: "Hi! I'm happy to chat with you. What would you like to talk about today?", ko: '안녕하세요! 오늘 이야기 나눠서 기뻐요. 오늘은 무슨 이야기를 해 볼까요?' },
+      { en: 'Hello! Tell me about your day. What did you do today?', ko: '안녕하세요! 오늘 하루는 어땠어요? 오늘 뭐 했는지 말해 줄래요?' }
+    ],
+    followups: [
+      { en: 'Oh, really? Tell me more about that.', ko: '아, 정말요? 그 얘기 좀 더 해 주세요.' },
+      { en: 'That sounds interesting. How did you feel about it?', ko: '흥미로운데요. 그때 기분이 어땠어요?' },
+      { en: 'I see. What happened next?', ko: '그렇군요. 그다음엔 어떻게 됐어요?' },
+      { en: 'Nice! Why do you think so?', ko: '좋네요! 왜 그렇게 생각해요?' },
+      { en: 'Got it. What do you usually do in that situation?', ko: '알겠어요. 그런 상황에서는 보통 어떻게 해요?' },
+      { en: 'Sounds great. What is the most important thing for you?', ko: '좋아요. 당신에게 가장 중요한 건 뭐예요?' }
+    ],
+    hints: [
+      { en: "That's a good question. Let me think for a second.", ko: '좋은 질문이네요. 잠깐 생각해 볼게요.' },
+      { en: 'In my case, I usually stay home with my kids.', ko: '저 같은 경우에는 보통 아이들과 집에 있어요.' },
+      { en: "I'm not sure, but I think it's a good idea.", ko: '잘 모르겠지만 좋은 생각인 것 같아요.' },
+      { en: 'What do you mean by that?', ko: '그게 무슨 뜻이에요?' },
+      { en: 'Could you say that a little slower, please?', ko: '조금만 천천히 말씀해 주시겠어요?' },
+      { en: "That's interesting. I've never thought about that.", ko: '흥미롭네요. 그런 생각은 못 해 봤어요.' }
+    ]
+  };
+
+  var phoneData = null;
+  var ph = {
+    inCall: false, topicId: '', turnIdx: 0, log: [], startedAt: 0, elapsed: 0, timerId: null,
+    rate: 1, showKo: true, hintOpen: true, finished: false, awaiting: false,
+    listening: false, live: '', sr: null, srErr: '', listenGen: 0,
+    take: null, takeSeq: 0, takeNote: '', blocked: false,
+    recOnly: null, recOnlyType: '', recOnlySec: 0, recOnlyTimer: null, pendingRec: null,
+    audioEl: null, playingId: '', speakGen: 0, speaking: false,
+    freeIdx: 0, freeSuggestIdx: 0, histOpen: ''
+  };
+  var phReplay = { on: false, hid: '', i: 0, gen: 0 };
+
+  function phTopicById(id){
+    if(id === 'free') return PH_FREE;
+    for(var i = 0; i < PH_TOPICS.length; i++){ if(PH_TOPICS[i].id === id) return PH_TOPICS[i]; }
+    return null;
+  }
+  function phTopic(){ return phTopicById(ph.topicId); }
+  function phActive(){ return ph.inCall && ui.tab === 'study' && ui.phone; }
+
+  function phNormHistory(h){
+    var turns = (Array.isArray(h.turns) ? h.turns : []).filter(function(t){
+      return t && (t.role === 'ai' || t.role === 'me');
+    }).map(function(t){
+      var rec = typeof t.rec === 'string' ? t.rec : '';
+      if(rec.indexOf('data:audio') !== 0) rec = '';
+      return {
+        role: t.role === 'me' ? 'me' : 'ai',
+        en: String(t.en == null ? '' : t.en),
+        ko: String(t.ko == null ? '' : t.ko),
+        rec: rec,
+        recType: String(t.recType || ''),
+        sugEn: String(t.sugEn || ''),
+        sugKo: String(t.sugKo || '')
+      };
+    }).filter(function(t){ return !!String(t.en || '').trim(); });
+    return {
+      id: typeof h.id === 'string' && h.id ? h.id : uid(),
+      date: /^\d{4}-\d{2}-\d{2}$/.test(String(h.date || '')) ? h.date : todayKey(),
+      startedAt: Number(h.startedAt) || 0,
+      durationSec: Math.max(0, Math.floor(Number(h.durationSec) || 0)),
+      topicId: String(h.topicId || 'free'),
+      topicTitle: String(h.topicTitle || '전화영어'),
+      topicIcon: String(h.topicIcon || '📞'),
+      turns: turns
+    };
+  }
+  function loadPhone(){
+    var raw = null;
+    try{ raw = window.localStorage.getItem(PHONE_KEY); }catch(e){ raw = null; }
+    phoneData = { version: 1, history: [], settings: { rate: 1, showKo: true, lastTopic: '' } };
+    if(!raw) return;
+    try{
+      var p = JSON.parse(raw);
+      if(p && Array.isArray(p.history)){
+        phoneData.history = p.history.map(phNormHistory).filter(function(h){ return h.turns.length; }).slice(0, 40);
+      }
+      var st = (p && p.settings) || {};
+      var rt = Number(st.rate);
+      phoneData.settings = {
+        rate: (rt === 0.8 || rt === 1 || rt === 1.2) ? rt : 1,
+        showKo: st.showKo !== false,
+        lastTopic: typeof st.lastTopic === 'string' ? st.lastTopic : ''
+      };
+    }catch(e){
+      phoneData = { version: 1, history: [], settings: { rate: 1, showKo: true, lastTopic: '' } };
+    }
+  }
+  function savePhone(){
+    try{
+      window.localStorage.setItem(PHONE_KEY, JSON.stringify(phoneData));
+      return true;
+    }catch(e){
+      try{
+        phoneData.history.forEach(function(h){ (h.turns || []).forEach(function(t){ t.rec = ''; t.recType = ''; }); });
+        window.localStorage.setItem(PHONE_KEY, JSON.stringify(phoneData));
+        return true;
+      }catch(e2){
+        toast('이 브라우저에서는 통화 기록 저장이 막혀 있어요.', true);
+        return false;
+      }
+    }
+  }
+  function phTrimAudio(hist){
+    var used = 0, i, j, t;
+    for(i = 0; i < hist.length; i++){
+      t = hist[i].turns || [];
+      for(j = 0; j < t.length; j++){
+        if(t[j].rec){
+          if(used + t[j].rec.length > PH_AUDIO_BUDGET){ t[j].rec = ''; t[j].recType = ''; }
+          else used += t[j].rec.length;
+        }
+      }
+    }
+  }
+  function phHistById(id){
+    for(var i = 0; i < phoneData.history.length; i++){ if(phoneData.history[i].id === id) return phoneData.history[i]; }
+    return null;
+  }
+  function blobToDataURL(blob, cb){
+    try{
+      var rd = new FileReader();
+      rd.onload = function(){ cb(String(rd.result || '')); };
+      rd.onerror = function(){ cb(''); };
+      rd.readAsDataURL(blob);
+    }catch(e){ cb(''); }
+  }
+
+  /* ---------- 전화영어: 음성 재생 / 녹음 ---------- */
+  function phUpdateStatus(){
+    var el = document.getElementById('phStatus');
+    if(!el) return;
+    var t = '';
+    if(ph.listening) t = '🎙 듣고 있어요… 말을 마치면 자동으로 멈춰요.';
+    else if(ph.speaking) t = '🔊 상대방이 말하고 있어요…';
+    else if(ph.awaiting) t = '💬 상대방이 대답을 준비하고 있어요…';
+    el.textContent = t;
+  }
+  function phCancelSpeech(){
+    ph.speakGen++;
+    ph.speaking = false;
+    try{ if('speechSynthesis' in window) window.speechSynthesis.cancel(); }catch(e){}
+    phUpdateStatus();
+  }
+  function phSpeak(text, opts){
+    opts = opts || {};
+    var body = String(text == null ? '' : text).replace(/\s+/g, ' ').trim();
+    if(!body){ if(opts.done) opts.done(); return; }
+    if(!('speechSynthesis' in window)){
+      toast('이 브라우저는 듣기를 지원하지 않아요.', true);
+      if(opts.done) opts.done();
+      return;
+    }
+    phCancelSpeech();
+    var gen = ph.speakGen;
+    var u = new SpeechSynthesisUtterance(body);
+    u.lang = 'en-US';
+    u.rate = ph.rate || 1;
+    u.pitch = 1.02;
+    var v = null;
+    try{ v = seqVoice('en-US'); }catch(e){ v = null; }
+    if(v){ try{ u.voice = v; }catch(e){} }
+    ph.speaking = true;
+    phUpdateStatus();
+    var fired = false, timer = null;
+    function fin(){
+      if(fired) return;
+      fired = true;
+      if(timer){ clearTimeout(timer); timer = null; }
+      if(gen !== ph.speakGen) return;
+      ph.speaking = false;
+      phUpdateStatus();
+      if(opts.done) opts.done();
+    }
+    u.onend = fin;
+    u.onerror = fin;
+    try{ window.speechSynthesis.speak(u); }
+    catch(e){ fin(); return; }
+    timer = setTimeout(fin, Math.max(4000, Math.min(30000, body.length * 110)));
+  }
+  function phStopAudio(){
+    if(ph.audioEl){ try{ ph.audioEl.pause(); }catch(e){} }
+    ph.audioEl = null;
+    ph.playingId = '';
+  }
+  function phPlayUrl(url, id, onEnd){
+    if(!url) return;
+    if(ph.audioEl && ph.playingId === id){ phStopAudio(); if(onEnd) onEnd(); return; }
+    phStopAudio();
+    phCancelSpeech();
+    var a = null;
+    try{ a = new Audio(url); }catch(e){ toast('소리를 재생하지 못했어요.', true); return; }
+    ph.audioEl = a; ph.playingId = id;
+    var ended = false;
+    function done(){
+      if(ended) return;
+      ended = true;
+      if(ph.audioEl === a){ ph.audioEl = null; ph.playingId = ''; }
+      if(onEnd) onEnd();
+    }
+    a.onended = done;
+    a.onerror = function(){ done(); toast('소리를 재생하지 못했어요. 한 번 더 눌러 주세요.', true); };
+    try{
+      var p = a.play();
+      if(p && p.catch){ p.catch(function(){ done(); toast('소리를 재생하지 못했어요. 한 번 더 눌러 주세요.', true); }); }
+    }catch(e){ done(); }
+  }
+  function phHaltAudio(){
+    ph.listenGen++;
+    phCancelSpeech();
+    phStopAudio();
+    if(ph.sr){ try{ ph.sr.stop(); }catch(e){} ph.sr = null; }
+    ph.listening = false; ph.live = '';
+    if(ph.take){ phCancelTake(ph.take); ph.take = null; }
+    if(ph.recOnly){ try{ ph.recOnly.stop(); }catch(e){} }
+    if(phReplay.on){ phReplay.on = false; phReplay.gen++; }
+  }
+  function phRecSupported(){
+    return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof window.MediaRecorder !== 'undefined');
+  }
+  function phTakeNoteText(){
+    if(ph.blocked) return '이 기기에서는 말하는 동안 목소리 녹음이 같이 되지 않아요. 내 목소리는 옆의 "● 녹음만" 버튼으로 남길 수 있어요.';
+    if(ph.takeNote === 'denied') return '마이크 녹음을 허용해야 내 목소리를 들을 수 있어요. 옆의 "● 녹음만" 버튼으로도 남길 수 있어요.';
+    if(ph.takeNote === 'unsupported') return '이 브라우저는 말하는 동안 목소리 녹음을 지원하지 않아요. 옆의 "● 녹음만" 버튼을 이용해 주세요.';
+    if(ph.takeNote === 'empty') return '이번 말의 목소리 녹음이 저장되지 않았어요. 옆의 "● 녹음만" 버튼으로 남길 수 있어요.';
+    return '';
+  }
+  function phCancelTake(take){
+    if(!take) return;
+    take.cancelled = true;
+    if(take.timeout){ clearTimeout(take.timeout); take.timeout = null; }
+    try{ if(take.mr && take.mr.state !== 'inactive') take.mr.stop(); }catch(e){}
+    try{ if(take.stream) take.stream.getTracks().forEach(function(k){ k.stop(); }); }catch(e){}
+    take.stream = null;
+    if(take.chunks) take.chunks.length = 0;
+    if(take.url){ try{ URL.revokeObjectURL(take.url); }catch(e){} take.url = ''; }
+    if(ph.take === take) ph.take = null;
+  }
+  function phMakeTake(){
+    if(ph.blocked) return null;
+    if(!phRecSupported()){ ph.takeNote = 'unsupported'; return null; }
+    var take = { id: ++ph.takeSeq, mr: null, stream: null, chunks: [], type: '', used: false,
+                 cancelled: false, delivered: false, stopRequested: false, timeout: null, result: null };
+    ph.take = take;
+    ph.takeNote = '';
+    var p = null;
+    try{ p = navigator.mediaDevices.getUserMedia({ audio: true }); }catch(e){ p = null; }
+    if(!p || typeof p.then !== 'function'){ ph.take = null; ph.takeNote = 'unsupported'; return null; }
+    p.then(function(stream){
+      if(take.cancelled || ph.take !== take || (take.stopRequested && !take.used)){
+        try{ stream.getTracks().forEach(function(k){ k.stop(); }); }catch(e){}
+        return;
+      }
+      take.stream = stream;
+      var mime = pickRecMime(), mr = null;
+      try{ if(mime) mr = new MediaRecorder(stream, { mimeType: mime }); }catch(e){ mr = null; }
+      if(!mr){ try{ mr = new MediaRecorder(stream); }catch(e2){ mr = null; } }
+      if(!mr){
+        try{ stream.getTracks().forEach(function(k){ k.stop(); }); }catch(e){}
+        take.stream = null;
+        if(ph.take === take) ph.take = null;
+        ph.takeNote = 'unsupported';
+        if(ph.inCall) phRenderCall();
+        return;
+      }
+      take.mr = mr;
+      try{ take.type = mr.mimeType || mime || ''; }catch(e){ take.type = mime || ''; }
+      mr.ondataavailable = function(ev){ if(ev.data && ev.data.size) take.chunks.push(ev.data); };
+      mr.onstop = function(){ phTakeDeliver(take); };
+      try{ mr.start(500); }catch(e){ try{ mr.start(); }catch(e2){} }
+      take.used = true;
+      if(take.stopRequested){ try{ if(mr.state !== 'inactive') mr.stop(); }catch(e){} }
+      if(ph.inCall) phRenderCall();
+    }).catch(function(){
+      if(ph.take === take) ph.take = null;
+      ph.takeNote = 'denied';
+      if(ph.inCall) phRenderCall();
+    });
+    return take;
+  }
+  function phStopTake(take){
+    if(!take || take.delivered || take.cancelled) return;
+    take.stopRequested = true;
+    if(take.timeout){ clearTimeout(take.timeout); }
+    take.timeout = setTimeout(function(){
+      if(take.delivered || take.cancelled) return;
+      if(ph.takeNote !== 'denied') ph.takeNote = ph.takeNote || 'empty';
+      phCancelTake(take);
+      if(ph.inCall) phRenderCall();
+    }, 2500);
+    if(take.mr){
+      try{ if(take.mr.state !== 'inactive') take.mr.stop(); }catch(e){}
+    }
+  }
+  function phAttachRec(entry, url, blob, type){
+    if(!entry || !url) return;
+    if(entry.audioUrl && entry.audioUrl !== url){ try{ URL.revokeObjectURL(entry.audioUrl); }catch(e){} }
+    entry.audioUrl = url; entry.audioBlob = blob; entry.recType = type || '';
+  }
+  function phTakeDeliver(take){
+    if(take.delivered) return;
+    take.delivered = true;
+    if(take.timeout){ clearTimeout(take.timeout); take.timeout = null; }
+    try{ if(take.stream) take.stream.getTracks().forEach(function(k){ k.stop(); }); }catch(e){}
+    take.stream = null;
+    if(ph.take === take) ph.take = null;
+    if(take.cancelled) return;
+    var url = '', type = '', blob = null;
+    try{
+      blob = new Blob(take.chunks, { type: (take.chunks[0] && take.chunks[0].type) || take.type || 'audio/mp4' });
+      type = blob.type || take.type || '';
+      if(blob && blob.size > 0) url = URL.createObjectURL(blob);
+      else blob = null;
+    }catch(e){ url = ''; blob = null; }
+    take.chunks = [];
+    if(!url){
+      if(ph.takeNote !== 'denied') ph.takeNote = 'empty';
+      if(ph.inCall) phRenderCall();
+      return;
+    }
+    take.result = { url: url, blob: blob, type: type };
+    var entry = null;
+    for(var i = ph.log.length - 1; i >= 0; i--){
+      var x = ph.log[i];
+      if(x.role === 'me' && x.takeId === take.id){ entry = x; break; }
+    }
+    if(entry){
+      phAttachRec(entry, url, blob, type);
+      ph.takeNote = '';
+      if(ph.inCall) phRenderLog();
+    }else{
+      if(ph.pendingRec && ph.pendingRec.url && ph.pendingRec.url !== url){ try{ URL.revokeObjectURL(ph.pendingRec.url); }catch(e){} }
+      ph.pendingRec = take.result;
+      if(ph.inCall) phRenderCall();
+    }
+  }
+  function phToggleRecOnly(){
+    if(ph.recOnly){ try{ ph.recOnly.stop(); }catch(e){} return; }
+    if(!ph.inCall) return;
+    if(ph.finished){ toast('대화가 끝났어요. 📕 통화 끝내기로 기록을 저장해 주세요.'); return; }
+    if(ph.listening){ toast('말하기가 끝난 뒤에 눌러 주세요.'); return; }
+    phStopAudio(); phCancelSpeech();
+    if(!phRecSupported()){ toast('이 브라우저에서는 녹음이 안 돼요. 아이폰은 iOS 14.3 이상 사파리에서 됩니다.', true); return; }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream){
+      var chunks = [], mime = pickRecMime(), mr = null;
+      if(mime){ try{ mr = new MediaRecorder(stream, { mimeType: mime }); }catch(e){ mr = null; } }
+      if(!mr){ try{ mr = new MediaRecorder(stream); }catch(e2){ mr = null; } }
+      if(!mr){
+        try{ stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
+        toast('녹음을 시작하지 못했어요.', true);
+        return;
+      }
+      var realType = '';
+      try{ realType = mr.mimeType || mime || ''; }catch(e){}
+      ph.recOnly = mr; ph.recOnlyType = realType; ph.recOnlySec = 0;
+      if(ph.recOnlyTimer) clearInterval(ph.recOnlyTimer);
+      ph.recOnlyTimer = setInterval(function(){
+        if(!ph.recOnly){ if(ph.recOnlyTimer){ clearInterval(ph.recOnlyTimer); ph.recOnlyTimer = null; } return; }
+        ph.recOnlySec++;
+        var b = document.getElementById('phRecOnlyBtn');
+        if(b) b.textContent = '⏹ 녹음 중 ' + mmss(ph.recOnlySec);
+      }, 1000);
+      mr.ondataavailable = function(ev){ if(ev.data && ev.data.size) chunks.push(ev.data); };
+      mr.onstop = function(){
+        if(ph.recOnlyTimer){ clearInterval(ph.recOnlyTimer); ph.recOnlyTimer = null; }
+        try{ stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
+        var url = '', type = '', blob = null;
+        try{
+          blob = new Blob(chunks, { type: (chunks[0] && chunks[0].type) || realType || 'audio/mp4' });
+          type = blob.type || realType || '';
+          if(blob.size) url = URL.createObjectURL(blob);
+          else blob = null;
+        }catch(e){ url = ''; blob = null; }
+        ph.recOnly = null;
+        if(url){
+          if(ph.pendingRec && ph.pendingRec.url){ try{ URL.revokeObjectURL(ph.pendingRec.url); }catch(e){} }
+          ph.pendingRec = { url: url, blob: blob, type: type };
+          phRenderCall();
+          toast('목소리를 녹음했어요 · 문장을 입력하거나 🎤 말하기로 말한 뒤 전송하면 함께 저장돼요.');
+        }else{
+          phRenderCall();
+          toast('녹음이 저장되지 않았어요. 다시 한 번 시도해 주세요.', true);
+        }
+      };
+      try{ mr.start(1000); }catch(e){ try{ mr.start(); }catch(e2){} }
+      phRenderCall();
+    }).catch(function(){
+      ph.recOnly = null;
+      phRenderCall();
+      toast('마이크를 허용해 주셔야 녹음할 수 있어요.', true);
+    });
+  }
+
+  /* ---------- 전화영어: 피드백 ---------- */
+  function phWordList(s){
+    return String(s || '').toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9'\s]/g, ' ').split(/\s+/).filter(Boolean);
+  }
+  function phHasKey(text, key){
+    var k = String(key || '').toLowerCase().trim();
+    if(!k) return false;
+    var low = String(text || '').toLowerCase().replace(/[’‘`]/g, "'");
+    try{
+      if(/\s/.test(k)) return (' ' + low.replace(/[^a-z0-9'\s]/g, ' ') + ' ').indexOf(' ' + k + ' ') >= 0;
+      return new RegExp('\\b' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i').test(low);
+    }catch(e){ return low.indexOf(k) >= 0; }
+  }
+  function phBuildFeedback(said){
+    var topic = phTopic();
+    var s = String(said || '').trim();
+    var words = phWordList(s);
+    var reaction = '', tip = '', suggest = null;
+    if(topic && !topic.free){
+      var t = topic.turns[ph.turnIdx] || null;
+      if(t){
+        var hits = (t.keys || []).filter(function(k){ return phHasKey(s, k); });
+        var sim = null;
+        try{ sim = shScoreLine(t.suggest.en, s); }catch(e){ sim = null; }
+        var pct = sim ? sim.pct : 0;
+        if(!words.length){
+          reaction = '소리가 잘 안 들렸어요. 한 번 더 말해 볼까요?';
+        }else if(words.length <= 1 && hits.length){
+          reaction = "좋아요! '" + hits[0] + "' 반응이 딱 맞아요. 이제 한 문장으로 조금 더 길게 말해 보세요.";
+        }else if(hits.length){
+          reaction = "좋아요! '" + hits[0] + "' 표현이 자연스럽게 쓰였어요." + (pct >= 65 ? ' 추천 표현과도 아주 비슷해요!' : '');
+        }else if(pct >= 65){
+          reaction = '아주 자연스러워요! 추천 표현과 거의 같아요.';
+        }else if(pct >= 35){
+          reaction = '의도는 잘 통했어요. 아래 추천 표현처럼 조금만 더 다듬으면 더 자연스러워요.';
+        }else{
+          reaction = '말이 잘 이어졌어요. 아래 추천 표현을 참고해서 한 번 더 소리 내어 말해 보세요.';
+        }
+        tip = t.feedback || '';
+        suggest = t.suggest;
+      }
+    }else{
+      var fl = PH_FREE.hints[ph.freeSuggestIdx % PH_FREE.hints.length];
+      ph.freeSuggestIdx++;
+      if(words.length >= 6) reaction = '좋아요! 길게 말 잘 이어갔어요. 문장이 자연스러워요.';
+      else if(words.length >= 3) reaction = '좋구요! 한두 문장만 더 붙이면 훨씬 수월하게 대화가 이어져요.';
+      else reaction = '좋아요! 조금만 더 길게, 이유나 예시를 하나 붙여 말해 보세요.';
+      tip = '자유 대화에서는 짧게 대답하기보다 "Because ..."처럼 이유를 하나 붙이면 대화가 잘 이어져요.';
+      suggest = fl;
+    }
+    return { reaction: reaction, tip: tip, suggest: suggest || { en: 'Could you say that again, please?', ko: '다시 한 번 말씀해 주시겠어요?' } };
+  }
+
+  /* ---------- 전화영어: 통화 흐름 ---------- */
+  function phStartTimer(){
+    phStopTimer();
+    ph.elapsed = 0;
+    phUpdateTimer();
+    ph.timerId = setInterval(function(){
+      if(!ph.inCall){ phStopTimer(); return; }
+      ph.elapsed = Math.floor((Date.now() - ph.startedAt) / 1000);
+      phUpdateTimer();
+    }, 1000);
+  }
+  function phStopTimer(){ if(ph.timerId){ clearInterval(ph.timerId); ph.timerId = null; } }
+  function phUpdateTimer(){
+    var el = document.getElementById('phTimer');
+    if(el) el.textContent = mmss(ph.elapsed || 0);
+  }
+  function phScrollLog(){
+    var m = document.getElementById('main');
+    if(!m) return;
+    setTimeout(function(){ try{ m.scrollTop = m.scrollHeight; }catch(e){} }, 40);
+  }
+  function phPushAiLine(en, ko, opts){
+    opts = opts || {};
+    ph.awaiting = false;
+    var entry = { id: uid(), role: 'ai', en: String(en || ''), ko: String(ko || ''), saved: false };
+    ph.log.push(entry);
+    if(ph.inCall) phRenderCall();
+    phScrollLog();
+    if(opts.speak !== false && entry.en) phSpeak(entry.en, {});
+    return entry;
+  }
+  function phStartCall(){
+    var topic = phTopic();
+    if(!topic){ toast('먼저 주제를 골라 주세요.', true); return; }
+    if(ph.inCall) return;
+    if(phReplay.on){ phReplay.on = false; phReplay.gen++; }
+    phHaltAudio();
+    ph.inCall = true;
+    ph.startedAt = Date.now();
+    ph.elapsed = 0;
+    ph.log = [];
+    ph.turnIdx = 0;
+    ph.finished = false;
+    ph.awaiting = false;
+    ph.listening = false;
+    ph.live = '';
+    ph.blocked = false;
+    ph.takeNote = '';
+    ph.pendingRec = null;
+    ph.freeIdx = 0;
+    ph.freeSuggestIdx = 0;
+    ph.histOpen = '';
+    phStartTimer();
+    phRender();
+    if(topic.free){
+      var op = PH_FREE.openers[phoneData.history.length % PH_FREE.openers.length];
+      ph.freeIdx = 1;
+      phPushAiLine(op.en, op.ko, { speak: true });
+    }else{
+      var t0 = topic.turns[0];
+      phPushAiLine(t0.ai, t0.ko, { speak: true });
+    }
+    var m = document.getElementById('main');
+    if(m) m.scrollTop = 0;
+  }
+  function phPushAiTurn(){
+    var topic = phTopic();
+    if(!topic || topic.free) return;
+    var t = topic.turns[ph.turnIdx];
+    if(!t) return;
+    phPushAiLine(t.ai, t.ko, { speak: true });
+  }
+  function phNextFreeAi(){
+    var f = PH_FREE.followups[ph.freeIdx % PH_FREE.followups.length];
+    ph.freeIdx++;
+    phPushAiLine(f.en, f.ko, { speak: true });
+  }
+  function phHandleUser(text, opt){
+    opt = opt || {};
+    if(!ph.inCall) return;
+    var s = String(text || '').trim();
+    if(!s) return;
+    var take = opt.take || null;
+    var me = {
+      id: uid(), role: 'me', en: s, ko: '', saved: false,
+      audioUrl: '', audioBlob: null, recData: '', recType: '',
+      takeId: take ? take.id : 0, sugEn: '', sugKo: ''
+    };
+    if(take){
+      if(take.result){ phAttachRec(me, take.result.url, take.result.blob, take.result.type); }
+      if(ph.pendingRec && ph.pendingRec.url && (!take.result || ph.pendingRec.url !== take.result.url)){
+        try{ URL.revokeObjectURL(ph.pendingRec.url); }catch(e){}
+        ph.pendingRec = null;
+      }
+    }else if(ph.pendingRec){
+      var pr = ph.pendingRec;
+      ph.pendingRec = null;
+      phAttachRec(me, pr.url, pr.blob, pr.type);
+    }
+    ph.log.push(me);
+    var fb = phBuildFeedback(s);
+    me.sugEn = fb.suggest.en;
+    me.sugKo = fb.suggest.ko;
+    ph.log.push({ id: uid(), role: 'fb', reaction: fb.reaction, tip: fb.tip, suggest: fb.suggest, savedSug: false });
+    ph.live = '';
+    ph.awaiting = true;
+    phRenderCall();
+    phScrollLog();
+
+    var topic = phTopic();
+    var delay = 750;
+    if(topic && !topic.free){
+      if(ph.turnIdx < topic.turns.length - 1){
+        setTimeout(function(){
+          if(!ph.inCall) return;
+          if(!phActive()){ ph.awaiting = false; return; }
+          ph.turnIdx++;
+          phPushAiTurn();
+        }, delay);
+      }else{
+        ph.finished = true;
+        setTimeout(function(){
+          if(!ph.inCall) return;
+          if(!phActive()){ ph.awaiting = false; return; }
+          phPushAiLine(topic.closing.en, topic.closing.ko, { speak: true });
+        }, delay);
+      }
+    }else{
+      setTimeout(function(){
+        if(!ph.inCall) return;
+        if(!phActive()){ ph.awaiting = false; return; }
+        phNextFreeAi();
+      }, delay);
+    }
+  }
+  function phEndCall(){
+    if(!ph.inCall) return;
+    var meCount = ph.log.filter(function(x){ return x.role === 'me'; }).length;
+    if(!meCount){ toast('아직 대화가 없어요. 🎤 말하기로 대답한 뒤 끝내 주세요.', true); return; }
+    phStopTimer();
+    var sec = ph.elapsed || Math.max(1, Math.round((Date.now() - ph.startedAt) / 1000));
+    phHaltAudio();
+    var topic = phTopic();
+    var entries = ph.log.filter(function(x){ return x.role === 'me'; });
+    var jobs = entries.map(function(x){
+      return new Promise(function(res){
+        if(x.recData || !x.audioBlob){ res(); return; }
+        blobToDataURL(x.audioBlob, function(d){ x.recData = d || ''; res(); });
+      });
+    });
+    Promise.all(jobs).then(function(){
+      var turns = [];
+      ph.log.forEach(function(x){
+        if(x.role === 'ai'){
+          turns.push({ role: 'ai', en: x.en, ko: x.ko || '' });
+        }else if(x.role === 'me'){
+          turns.push({ role: 'me', en: x.en, ko: '', rec: x.recData || '', recType: x.recType || '', sugEn: x.sugEn || '', sugKo: x.sugKo || '' });
+        }
+      });
+      var h = {
+        id: uid(), date: todayKey(), startedAt: ph.startedAt, durationSec: sec,
+        topicId: (topic && topic.id) || ph.topicId,
+        topicTitle: (topic && topic.title) || '전화영어',
+        topicIcon: (topic && topic.icon) || '📞',
+        turns: turns
+      };
+      entries.forEach(function(x){ if(x.audioUrl){ try{ URL.revokeObjectURL(x.audioUrl); }catch(e){} x.audioUrl = ''; } });
+      if(ph.pendingRec && ph.pendingRec.url){ try{ URL.revokeObjectURL(ph.pendingRec.url); }catch(e){} }
+      ph.pendingRec = null;
+      phoneData.history.unshift(h);
+      if(phoneData.history.length > 40) phoneData.history.length = 40;
+      phTrimAudio(phoneData.history);
+      savePhone();
+      ph.inCall = false;
+      ph.log = [];
+      ph.finished = false;
+      ph.awaiting = false;
+      ph.listening = false;
+      ph.live = '';
+      ph.elapsed = 0;
+      ph.histOpen = h.id;
+      phRender();
+      renderStats();
+      toast('통화 기록을 저장했어요 · ' + h.topicTitle + (sec ? ' · ' + mmss(sec) : ''));
+    });
+  }
+  function phToggleMic(){
+    if(!ph.inCall) return;
+    if(ph.listening || ph.sr){ phStopListen(); return; }
+    if(ph.finished){ toast('대화가 끝났어요. 📕 통화 끝내기로 기록을 저장해 주세요.'); return; }
+    if(ph.awaiting) return;
+    if(ph.recOnly){ try{ ph.recOnly.stop(); }catch(e){} }
+    phStopAudio();
+    phCancelSpeech();
+    if(!SR){
+      toast('이 브라우저는 음성 인식을 지원하지 않아요. 아래 칸에 영어로 직접 입력해 주세요.', true);
+      return;
+    }
+    phStartListen();
+  }
+  function phStopListen(){
+    if(ph.sr){ try{ ph.sr.stop(); }catch(e){} }
+  }
+  function phStartListen(){
+    var r = new SR();
+    r.lang = 'en-US';
+    r.interimResults = true;
+    r.continuous = false;
+    r.maxAlternatives = 1;
+    var listenGen = ++ph.listenGen;
+    ph.sr = r;
+    ph.listening = true;
+    ph.live = '';
+    ph.srErr = '';
+    var srStart = Date.now();
+    var take = phMakeTake();
+    phRenderCall();
+    r.onresult = function(e){
+      if(listenGen !== ph.listenGen) return;
+      var t = '';
+      for(var i = e.resultIndex; i < e.results.length; i++) t += e.results[i][0].transcript;
+      ph.live = t;
+      var el = document.getElementById('phLive');
+      if(el){ el.hidden = false; el.textContent = '🎙 ' + (t || '듣고 있어요…'); }
+    };
+    r.onerror = function(e){
+      if(listenGen !== ph.listenGen) return;
+      ph.srErr = (e && e.error) || '';
+      if(ph.srErr === 'aborted') return;
+      var msg = '말하기 인식이 잘 안 됐어요. 다시 시도해 주세요.';
+      if(ph.srErr === 'not-allowed' || ph.srErr === 'service-not-allowed') msg = '마이크를 허용해 주셔야 말하기를 할 수 있어요.';
+      else if(ph.srErr === 'no-speech') msg = '소리가 잘 안 들렸어요. 마이크 가까이에서 다시 말해 주세요.';
+      else if(ph.srErr === 'network') msg = '음성 인식 서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+      else if(ph.srErr === 'audio-capture') msg = '마이크를 찾지 못했어요. 마이크가 연결돼 있는지 확인해 주세요.';
+      toast(msg, true);
+    };
+    r.onend = function(){
+      if(listenGen !== ph.listenGen) return;
+      var heard = String(ph.live || '').trim();
+      var quick = (Date.now() - srStart) < 1200 && !heard;
+      var killed = (ph.srErr === 'aborted' || ph.srErr === 'audio-capture' || !ph.srErr);
+      ph.sr = null;
+      ph.listening = false;
+      ph.live = '';
+      if(take) phStopTake(take);
+      if(quick && killed && take && take.used && !ph.blocked){
+        ph.blocked = true;
+        phCancelTake(take);
+        ph.takeNote = 'blocked';
+        toast('이 기기에서는 말하는 동안 녹음이 같이 안 돼서, 인식만 다시 할게요. 내 목소리는 옆의 "● 녹음만" 버튼으로 남길 수 있어요.');
+        if(ph.inCall) phRenderCall();
+        setTimeout(function(){ if(listenGen === ph.listenGen && phActive() && !ph.listening && !ph.sr) phStartListen(); }, 420);
+        return;
+      }
+      if(heard) phHandleUser(heard, { take: take });
+      else if(ph.inCall) phRenderCall();
+    };
+    try{ r.start(); }
+    catch(err){
+      ph.sr = null;
+      ph.listening = false;
+      if(take) phCancelTake(take);
+      if(ph.inCall) phRenderCall();
+      toast('말하기를 시작할 수 없어요. 잠시 뒤 다시 눌러 주세요.', true);
+    }
+  }
+  function phSendText(){
+    if(!ph.inCall) return;
+    if(ph.finished){ toast('대화가 끝났어요. 📕 통화 끝내기로 기록을 저장해 주세요.'); return; }
+    if(ph.awaiting) return;
+    if(ph.listening) phStopListen();
+    var inp = document.getElementById('phText');
+    if(!inp) return;
+    var text = inp.value.trim();
+    if(!text){ toast('말할 내용을 영어로 적어 주세요.', true); return; }
+    inp.value = '';
+    phStopAudio();
+    phCancelSpeech();
+    phHandleUser(text, { take: null });
+  }
+
+  /* ---------- 전화영어: 화면 그리기 ---------- */
+  function phRenderHints(){
+    var box = document.getElementById('phHints');
+    if(!box) return;
+    var topic = phTopic();
+    var list = [];
+    if(topic && topic.free){
+      list = PH_FREE.hints.slice(0, 6);
+    }else if(topic && topic.turns[ph.turnIdx] && !ph.finished){
+      list = topic.turns[ph.turnIdx].hints || [];
+    }
+    if(!ph.hintOpen || !list.length){ box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    var html = '<div class="ph-hints-title">💡 이번 턴에 써 볼 수 있는 표현</div>';
+    list.forEach(function(h){
+      var en = typeof h === 'string' ? h : (h.en || '');
+      var ko = typeof h === 'string' ? '' : (h.ko || '');
+      html += '<div class="ph-hint-row">' +
+        '<div class="ph-hint-txt"><p class="ph-en">' + esc(en) + '</p>' + (ko ? '<p class="ph-ko">' + esc(ko) + '</p>' : '') + '</div>' +
+        '<div class="ph-hint-btns">' +
+          '<button class="ph-mini" data-action="ph-say" data-en="' + esc(en) + '">🔊</button>' +
+          '<button class="ph-mini" data-action="ph-card-hint" data-en="' + esc(en) + '" data-ko="' + esc(ko) + '">+ 카드</button>' +
+        '</div></div>';
+    });
+    box.innerHTML = html;
+  }
+  function phRenderLog(){
+    var box = document.getElementById('phLog');
+    if(!box) return;
+    var html = '';
+    ph.log.forEach(function(x){
+      if(x.role === 'ai'){
+        html += '<div class="ph-row ai">' +
+          '<div class="ph-who">📞 Emma · 상대방</div>' +
+          '<div class="ph-bubble ai">' +
+            '<p class="ph-en">' + esc(x.en) + '</p>' +
+            (ph.showKo && x.ko ? '<p class="ph-ko">' + esc(x.ko) + '</p>' : '') +
+          '</div>' +
+          '<div class="ph-acts">' +
+            '<button class="ph-mini" data-action="ph-say" data-en="' + esc(x.en) + '">🔊 다시 듣기</button>' +
+            '<button class="ph-mini' + (x.saved ? ' done' : '') + '" data-action="ph-card-ai" data-id="' + esc(x.id) + '">' + (x.saved ? '✓ 단어카드 저장됨' : '+ 단어카드에 저장') + '</button>' +
+          '</div>' +
+        '</div>';
+      }else if(x.role === 'me'){
+        html += '<div class="ph-row me">' +
+          '<div class="ph-who">🙋 나</div>' +
+          '<div class="ph-bubble me"><p class="ph-en">' + esc(x.en) + '</p></div>' +
+          (x.audioUrl ? '<div class="ph-acts">' +
+            '<button class="ph-mini' + (ph.playingId === x.id ? ' on' : '') + '" data-action="ph-play-me" data-id="' + esc(x.id) + '">' + (ph.playingId === x.id ? '⏹ 멈추기' : '▶ 내 목소리 듣기') + '</button>' +
+          '</div>' : '') +
+        '</div>';
+      }else if(x.role === 'fb'){
+        html += '<div class="ph-fb">' +
+          '<div class="ph-fb-top">💬 ' + esc(x.reaction) + '</div>' +
+          (x.suggest && x.suggest.en ? '<div class="ph-sug">' +
+            '<span class="ph-sug-tag">추천 표현</span>' +
+            '<p class="ph-en">' + esc(x.suggest.en) + '</p>' +
+            (x.suggest.ko ? '<p class="ph-ko">' + esc(x.suggest.ko) + '</p>' : '') +
+            '<div class="ph-acts">' +
+              '<button class="ph-mini" data-action="ph-say" data-en="' + esc(x.suggest.en) + '">🔊 듣기</button>' +
+              '<button class="ph-mini' + (x.savedSug ? ' done' : '') + '" data-action="ph-card-sug" data-fb="' + esc(x.id) + '">' + (x.savedSug ? '✓ 단어카드 저장됨' : '+ 단어카드에 저장') + '</button>' +
+            '</div>' +
+          '</div>' : '') +
+          (x.tip ? '<div class="ph-tip">💡 ' + esc(x.tip) + '</div>' : '') +
+        '</div>';
+      }
+    });
+    if(ph.awaiting) html += '<div class="ph-typing">💬 상대방이 대답을 준비하고 있어요…</div>';
+    box.innerHTML = html;
+  }
+  function phRenderCall(){
+    if(!ph.inCall) return;
+    var home = document.getElementById('phHome');
+    var call = document.getElementById('phCall');
+    if(home) home.hidden = true;
+    if(call) call.hidden = false;
+    var topic = phTopic();
+    var nameEl = document.getElementById('phTopicName');
+    if(nameEl) nameEl.textContent = ((topic && topic.icon) || '📞') + ' ' + ((topic && topic.title) || '전화영어');
+    var turnEl = document.getElementById('phTurnInfo');
+    if(turnEl){
+      if(topic && topic.free){
+        var n = ph.log.filter(function(x){ return x.role === 'me'; }).length;
+        turnEl.textContent = '자유 대화' + (n ? ' · ' + n + '턴' : '');
+      }else if(topic){
+        turnEl.textContent = ph.finished ? '대화 마침' : ('질문 ' + Math.min(ph.turnIdx + 1, topic.turns.length) + ' / ' + topic.turns.length);
+      }
+    }
+    $all('#phRates button').forEach(function(b){
+      b.classList.toggle('on', Math.abs(Number(b.dataset.rate) - Number(ph.rate)) < 0.001);
+    });
+    var koBtn = document.getElementById('phKoBtn');
+    if(koBtn){ koBtn.textContent = '한국어 해석 ' + (ph.showKo ? 'ON' : 'OFF'); koBtn.classList.toggle('on', ph.showKo); }
+    var hBtn = document.getElementById('phHintBtn');
+    if(hBtn){ hBtn.textContent = '💡 핵심 표현 ' + (ph.hintOpen ? 'ON' : 'OFF'); hBtn.classList.toggle('on', ph.hintOpen); }
+    phRenderHints();
+    phRenderLog();
+    var mic = document.getElementById('phMicBtn');
+    if(mic){
+      mic.classList.toggle('on', ph.listening);
+      mic.textContent = ph.listening ? '⏹ 듣는 중… (눌러서 멈추기)' : (ph.finished ? '🎤 대화 끝남' : '🎤 말하기');
+    }
+    var rb = document.getElementById('phRecOnlyBtn');
+    if(rb){
+      rb.classList.toggle('on', !!ph.recOnly);
+      rb.textContent = ph.recOnly ? ('⏹ 녹음 중 ' + mmss(ph.recOnlySec)) : '● 녹음만';
+    }
+    var live = document.getElementById('phLive');
+    if(live){
+      if(ph.listening){ live.hidden = false; live.textContent = '🎙 ' + (ph.live || '듣고 있어요…'); }
+      else live.hidden = true;
+    }
+    var pr = document.getElementById('phPendingRec');
+    if(pr){
+      if(ph.pendingRec && ph.pendingRec.url){
+        pr.hidden = false;
+        pr.innerHTML = '<span>● 방금 녹음한 목소리</span>' +
+          '<button class="ph-mini" data-action="ph-pending-play">▶ 듣기</button>' +
+          '<button class="ph-mini" data-action="ph-pending-del">✕ 지우기</button>';
+      }else{
+        pr.hidden = true; pr.innerHTML = '';
+      }
+    }
+    var note = document.getElementById('phTakeNote');
+    if(note){
+      var nt = phTakeNoteText();
+      note.hidden = !nt;
+      note.textContent = nt;
+    }
+    phUpdateStatus();
+    phUpdateTimer();
+  }
+  function phRenderHome(){
+    var topicsEl = document.getElementById('phTopics');
+    if(topicsEl){
+      var all = PH_TOPICS.concat([PH_FREE]);
+      topicsEl.innerHTML = all.map(function(t){
+        return '<button class="ph-topic' + (ph.topicId === t.id ? ' on' : '') + '" data-action="ph-pick" data-topic="' + t.id + '">' +
+          '<span class="ph-topic-ico">' + t.icon + '</span>' +
+          '<span class="ph-topic-body"><b>' + esc(t.title) + '</b><small>' + esc(t.desc) + '</small></span>' +
+          '<span class="ph-topic-meta">' + (t.free ? '무제한' : t.turns.length + '턴') + '</span>' +
+        '</button>';
+      }).join('');
+    }
+    var all2 = PH_TOPICS.concat([PH_FREE]);
+    var idx = 0;
+    for(var i = 0; i < all2.length; i++){ if(all2[i].id === ph.topicId) idx = i; }
+    var pi = document.getElementById('phPickInfo');
+    if(pi) pi.textContent = (idx + 1) + ' / ' + all2.length;
+    var cur = phTopic();
+    var sb = document.getElementById('phStartBtn');
+    if(sb) sb.textContent = '📞 통화 시작 · ' + ((cur && cur.title) || '주제를 고르세요');
+    var hi = document.getElementById('phHistInfo');
+    if(hi) hi.textContent = phoneData.history.length + '건';
+    phRenderHistory();
+  }
+  function phRenderHistory(){
+    var box = document.getElementById('phHistory');
+    if(!box) return;
+    if(!phoneData.history.length){
+      box.innerHTML = '<div class="ph-empty">아직 통화 기록이 없어요.<br>위에서 주제를 고르고 첫 통화를 시작해 보세요!</div>';
+      return;
+    }
+    box.innerHTML = phoneData.history.map(function(h){
+      var open = ph.histOpen === h.id;
+      var recN = 0, meN = 0;
+      (h.turns || []).forEach(function(t){ if(t.role === 'me'){ meN++; if(t.rec) recN++; } });
+      var d = parseKey(h.date);
+      var dl = d ? ((d.getMonth() + 1) + '/' + d.getDate()) : h.date;
+      var playing = phReplay.on && phReplay.hid === h.id;
+      var html = '<div class="ph-hitem' + (open ? ' open' : '') + '">' +
+        '<button class="ph-hhead" data-action="ph-hist-toggle" data-hid="' + esc(h.id) + '">' +
+          '<span class="ph-htopic">' + esc(h.topicIcon || '📞') + ' ' + esc(h.topicTitle) + '</span>' +
+          '<span class="ph-hmeta">' + dl + ' · ' + mmss(h.durationSec || 0) + ' · ' + meN + '턴' + (recN ? ' · 🎙' + recN : '') + '</span>' +
+          '<span class="ph-harrow">' + (open ? '▾' : '▸') + '</span>' +
+        '</button>';
+      if(open){
+        html += '<div class="ph-hbody">' +
+          '<div class="ph-hacts">' +
+            '<button class="ph-mini big' + (playing ? ' on' : '') + '" data-action="ph-hist-playall" data-hid="' + esc(h.id) + '">' + (playing ? '⏹ 다시 듣기 멈추기' : '▶ 통화 다시 듣기') + '</button>' +
+            '<button class="ph-mini danger" data-action="ph-hist-del" data-hid="' + esc(h.id) + '">🗑 지우기</button>' +
+          '</div>' +
+          (h.turns || []).map(function(t, ti){
+            if(t.role === 'ai'){
+              return '<div class="ph-hrow"><span class="ph-hwho">📞</span>' +
+                '<div class="ph-hbub"><p class="ph-en">' + esc(t.en) + '</p>' + (t.ko ? '<p class="ph-ko">' + esc(t.ko) + '</p>' : '') +
+                  '<div class="ph-acts">' +
+                    '<button class="ph-mini" data-action="ph-hist-say" data-hid="' + esc(h.id) + '" data-ti="' + ti + '">🔊 듣기</button>' +
+                    '<button class="ph-mini" data-action="ph-hist-card" data-hid="' + esc(h.id) + '" data-ti="' + ti + '">+ 단어카드에 저장</button>' +
+                  '</div>' +
+                '</div></div>';
+            }
+            if(t.role === 'me'){
+              return '<div class="ph-hrow me">' +
+                '<div class="ph-hbub me"><p class="ph-en">' + esc(t.en) + '</p>' +
+                  (t.sugEn ? '<p class="ph-sug-inline">추천: ' + esc(t.sugEn) + '</p>' : '') +
+                  '<div class="ph-acts">' +
+                    (t.rec ? '<button class="ph-mini' + (ph.playingId === ('h:' + h.id + ':' + ti) ? ' on' : '') + '" data-action="ph-hist-rec" data-hid="' + esc(h.id) + '" data-ti="' + ti + '">' + (ph.playingId === ('h:' + h.id + ':' + ti) ? '⏹ 멈추기' : '▶ 내 목소리') + '</button>' : '') +
+                    (t.sugEn ? '<button class="ph-mini" data-action="ph-hist-card" data-hid="' + esc(h.id) + '" data-ti="' + ti + '" data-sug="1">+ 추천 표현 저장</button>' : '') +
+                  '</div>' +
+                '</div><span class="ph-hwho">🙋</span>' +
+              '</div>';
+            }
+            return '';
+          }).join('') +
+        '</div>';
+      }
+      return html + '</div>';
+    }).join('');
+  }
+  function phRender(){
+    var home = document.getElementById('phHome');
+    var call = document.getElementById('phCall');
+    if(!home || !call) return;
+    if(ph.inCall){
+      home.hidden = true;
+      call.hidden = false;
+      phRenderCall();
+    }else{
+      home.hidden = false;
+      call.hidden = true;
+      phRenderHome();
+    }
+  }
+  function phPickTopic(id){
+    var t = phTopicById(id);
+    if(!t) return;
+    ph.topicId = id;
+    phoneData.settings.lastTopic = id;
+    savePhone();
+    phRenderHome();
+  }
+  function phSetRate(r){
+    r = Number(r);
+    if(r !== 0.8 && r !== 1 && r !== 1.2) return;
+    ph.rate = r;
+    phoneData.settings.rate = r;
+    savePhone();
+    if(ph.inCall) phRenderCall();
+  }
+  function phSaveCard(front, back){
+    var f = String(front || '').trim();
+    var b = String(back || '').trim() || '—';
+    if(!f){ toast('저장할 문장이 없어요.', true); return false; }
+    var dup = state.cards.some(function(c){
+      return catOf(c) === 'word' && String(c.front || '').trim().toLowerCase() === f.toLowerCase();
+    });
+    if(dup){ toast('이미 단어카드에 있는 문장이에요.'); return true; }
+    var t = now();
+    var card = {
+      id: uid(), category: 'word', title: '', front: f, back: b,
+      interval: { value: state.settings.defaultInterval.value, unit: state.settings.defaultInterval.unit },
+      reviews: 0, nextReview: t, lastReview: null, createdAt: t, addedDate: todayKey(),
+      archived: false, archivedAt: null
+    };
+    state.cards.push(card);
+    save(true);
+    if(!ui.shadow && !ui.phone && ui.cat === 'word'){
+      if(ui.queue.indexOf(card.id) < 0) ui.queue.push(card.id);
+      if(ui.orderIds.indexOf(card.id) < 0) ui.orderIds.push(card.id);
+    }
+    renderStats();
+    renderManage();
+    if(!ui.shadow && !ui.phone && ui.cat === 'word') renderStudy();
+    toast('단어카드에 넣었어요 · 오늘 날짜 카드로 저장됐어요');
+    return true;
+  }
+  function phPlayMeEntry(id){
+    for(var i = 0; i < ph.log.length; i++){
+      var x = ph.log[i];
+      if(x.role === 'me' && x.id === id){
+        if(!x.audioUrl){ toast('내 목소리 녹음이 없어요.', true); return; }
+        phPlayUrl(x.audioUrl, x.id, phRenderLog);
+        phRenderLog();
+        return;
+      }
+    }
+  }
+  function phReplayStop(){
+    phReplay.on = false;
+    phReplay.gen++;
+    phCancelSpeech();
+    phStopAudio();
+    if(ph.inCall) phRenderCall(); else phRenderHistory();
+  }
+  function phHistDelete(hid){
+    var h = phHistById(hid);
+    if(!h) return;
+    if(!window.confirm('"' + h.topicTitle + '" 통화 기록을 지울까요?')) return;
+    if(phReplay.on && phReplay.hid === hid){ phReplay.on = false; phReplay.gen++; phCancelSpeech(); phStopAudio(); }
+    phoneData.history = phoneData.history.filter(function(x){ return x.id !== hid; });
+    if(ph.histOpen === hid) ph.histOpen = '';
+    savePhone();
+    renderStats();
+    phRenderHome();
+    toast('통화 기록을 지웠어요');
+  }
+  function phPlayAll(hid){
+    var h = phHistById(hid);
+    if(!h || !h.turns || !h.turns.length) return;
+    if(phReplay.on && phReplay.hid === hid){ phReplayStop(); return; }
+    if(phReplay.on) phReplayStop();
+    phStopAudio();
+    phCancelSpeech();
+    phReplay.on = true;
+    phReplay.hid = hid;
+    phReplay.i = 0;
+    var gen = ++phReplay.gen;
+    phRenderHistory();
+    function step(){
+      if(!phReplay.on || gen !== phReplay.gen) return;
+      if(phReplay.i >= h.turns.length){
+        phReplay.on = false;
+        phReplay.hid = '';
+        phReplay.i = 0;
+        phRenderHistory();
+        return;
+      }
+      var idx = phReplay.i;
+      var t = h.turns[idx];
+      function adv(){
+        if(!phReplay.on || gen !== phReplay.gen) return;
+        phReplay.i = idx + 1;
+        setTimeout(step, 320);
+      }
+      if(t.role === 'me' && t.rec){
+        phPlayUrl(t.rec, 'h:' + hid + ':' + idx, adv);
+      }else{
+        phSpeak(t.en, { done: adv });
+      }
+    }
+    step();
+  }
+
   /* ---------- 이벤트 ---------- */
   document.addEventListener('click', function(e){
     var el = e.target.closest('[data-action]');
@@ -5000,6 +6702,109 @@
       shRenderPrac();
       return;
     }
+
+    /* 전화영어 (회화) */
+    if(action === 'ph-pick'){ phPickTopic(el.dataset.topic); return; }
+    if(action === 'ph-start'){ phStartCall(); return; }
+    if(action === 'ph-end'){ phEndCall(); return; }
+    if(action === 'ph-rate'){ phSetRate(el.dataset.rate); return; }
+    if(action === 'ph-toggle-ko'){
+      ph.showKo = !ph.showKo;
+      phoneData.settings.showKo = ph.showKo;
+      savePhone();
+      phRenderCall();
+      return;
+    }
+    if(action === 'ph-toggle-hint'){
+      ph.hintOpen = !ph.hintOpen;
+      phRenderCall();
+      return;
+    }
+    if(action === 'ph-mic'){ phToggleMic(); return; }
+    if(action === 'ph-send'){ phSendText(); return; }
+    if(action === 'ph-rec-only'){ phToggleRecOnly(); return; }
+    if(action === 'ph-say'){
+      phStopAudio();
+      if(ph.inCall) phRenderLog();
+      phSpeak(el.dataset.en || '', {});
+      return;
+    }
+    if(action === 'ph-card-ai'){
+      var phAi = null;
+      for(var phI = 0; phI < ph.log.length; phI++){ if(ph.log[phI].id === el.dataset.id) phAi = ph.log[phI]; }
+      if(phAi && phAi.role === 'ai'){
+        if(phSaveCard(phAi.en, phAi.ko)){ phAi.saved = true; phRenderLog(); }
+      }
+      return;
+    }
+    if(action === 'ph-card-sug'){
+      var phFb = null;
+      for(var phJ = 0; phJ < ph.log.length; phJ++){ if(ph.log[phJ].id === el.dataset.fb) phFb = ph.log[phJ]; }
+      if(phFb && phFb.role === 'fb' && phFb.suggest){
+        if(phSaveCard(phFb.suggest.en, phFb.suggest.ko)){ phFb.savedSug = true; phRenderLog(); }
+      }
+      return;
+    }
+    if(action === 'ph-card-hint'){
+      if(phSaveCard(el.dataset.en, el.dataset.ko)){
+        el.classList.add('done');
+        el.textContent = '✓ 저장됨';
+      }
+      return;
+    }
+    if(action === 'ph-play-me'){ phPlayMeEntry(el.dataset.id); return; }
+    if(action === 'ph-pending-play'){
+      if(ph.pendingRec && ph.pendingRec.url){
+        if(ph.audioEl && ph.playingId === 'pending'){ phStopAudio(); phRenderCall(); return; }
+        phPlayUrl(ph.pendingRec.url, 'pending', function(){ if(ph.inCall) phRenderCall(); });
+        phRenderCall();
+      }
+      return;
+    }
+    if(action === 'ph-pending-del'){
+      if(ph.pendingRec && ph.pendingRec.url){ try{ URL.revokeObjectURL(ph.pendingRec.url); }catch(e){} }
+      ph.pendingRec = null;
+      phRenderCall();
+      return;
+    }
+    if(action === 'ph-hist-toggle'){
+      if(phReplay.on) phReplayStop();
+      ph.histOpen = (ph.histOpen === el.dataset.hid) ? '' : el.dataset.hid;
+      phRenderHistory();
+      return;
+    }
+    if(action === 'ph-hist-playall'){ phPlayAll(el.dataset.hid); return; }
+    if(action === 'ph-hist-del'){ phHistDelete(el.dataset.hid); return; }
+    if(action === 'ph-hist-say'){
+      var phH1 = phHistById(el.dataset.hid);
+      var phT1 = phH1 && phH1.turns ? phH1.turns[Number(el.dataset.ti)] : null;
+      if(phT1){
+        if(phReplay.on) phReplayStop();
+        phStopAudio();
+        phSpeak(phT1.en, {});
+      }
+      return;
+    }
+    if(action === 'ph-hist-rec'){
+      var phH2 = phHistById(el.dataset.hid);
+      var phTi2 = Number(el.dataset.ti);
+      var phT2 = phH2 && phH2.turns ? phH2.turns[phTi2] : null;
+      if(phT2 && phT2.rec){
+        if(phReplay.on && phReplay.hid === phH2.id) phReplayStop();
+        phPlayUrl(phT2.rec, 'h:' + phH2.id + ':' + phTi2, phRenderHistory);
+        phRenderHistory();
+      }
+      return;
+    }
+    if(action === 'ph-hist-card'){
+      var phH3 = phHistById(el.dataset.hid);
+      var phT3 = phH3 && phH3.turns ? phH3.turns[Number(el.dataset.ti)] : null;
+      if(phT3){
+        var phOk = (el.dataset.sug === '1') ? phSaveCard(phT3.sugEn, phT3.sugKo) : phSaveCard(phT3.en, phT3.ko);
+        if(phOk){ el.classList.add('done'); el.textContent = '✓ 저장됨'; }
+      }
+      return;
+    }
   });
 
   document.addEventListener('keydown', function(e){
@@ -5056,11 +6861,22 @@
     try{ rd.readAsText(f, 'UTF-8'); }catch(err){ try{ rd.readAsText(f); }catch(e2){} }
   });
 
+  var phTextInp = document.getElementById('phText');
+  if(phTextInp){
+    phTextInp.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ e.preventDefault(); phSendText(); }
+    });
+  }
+
   /* ---------- 시작 ---------- */
   load();
   readLoad();
   loadShadow();
   bmLoad();
+  loadPhone();
+  ph.topicId = (phoneData.settings.lastTopic && phTopicById(phoneData.settings.lastTopic)) ? phoneData.settings.lastTopic : PH_TOPICS[0].id;
+  ph.rate = phoneData.settings.rate;
+  ph.showKo = phoneData.settings.showKo;
   if(!storageOK){
     $('#saveState').textContent = '저장 불가';
   }
@@ -5071,6 +6887,7 @@
   render();
   ui.shLessonId = shadow.lessons.length ? (shadow.lastId || shadow.lessons[0].id) : '';
   shRender(false);
+  phRender();
   updateSpeechCount();
   window.addEventListener('resize', function(){ fitCardTexts(); });
   /* 아이폰에서 발음 목록이 늦게 로딩되는 경우 대비 */
